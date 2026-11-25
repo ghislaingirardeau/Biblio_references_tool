@@ -20,23 +20,32 @@ const EXTENSION_BRIDGE_PORT = 32145;
 
 const extensionBridge = createServer((req, res) => {
   void (async () => {
+    // Autoriser CORS pour l'extension
+    res.setHeader('Access-Control-Allow-Origin', EXTENSION_ORIGIN);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+
+    if (req.method === 'GET' && req.url === '/health') {
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+      });
+
+      res.end(JSON.stringify({ status: 'ok' }));
+      return;
+    }
+
     const origin = req.headers.origin;
 
     // Vérifier l'origine de l'extension
     if (origin !== EXTENSION_ORIGIN) {
       res.writeHead(403);
       res.end('Origin not allowed');
-      return;
-    }
-
-    // Autoriser CORS pour l'extension
-    res.setHeader('Access-Control-Allow-Origin', EXTENSION_ORIGIN);
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204);
-      res.end();
       return;
     }
 

@@ -27,23 +27,6 @@ async function getPageMetadata() {
         active: true,
         lastFocusedWindow: true,
     });
-    const [toolTab] = await chrome.tabs.query({
-        url: [
-            'http://localhost:9000/*',
-            'http://localhost:9200/*',
-            'https://biblio-references-tool.onrender.com/*',
-        ],
-    });
-    console.log('render extension');
-    if (toolTab) {
-        $('connection-status').textContent = 'Connected';
-    }
-    else {
-        $('connection-status').classList.toggle('status-disconnected');
-        $('status-dot').classList.toggle('status-dot-disconnected');
-        $('connection-status').textContent = 'Disconnected';
-        // submitBtn.disabled = true;
-    }
     if (tab && (!tab.id || !tab.url)) {
         throw new Error('Impossible de récupérer la page.');
     }
@@ -169,6 +152,46 @@ async function handleSubmit() {
         submitBtn.textContent = 'Ajouter à mes références';
     }
 }
+const ELECTRON_BRIDGE_URL = 'http://127.0.0.1:32145';
+async function isElectronRunning() {
+    try {
+        const response = await fetch(`${ELECTRON_BRIDGE_URL}/health`, {
+            method: 'GET',
+        });
+        return response.ok;
+    }
+    catch (error) {
+        console.error('Health check error:', error);
+        return false;
+    }
+}
+async function isToolTabOpen() {
+    const [toolTab] = await chrome.tabs.query({
+        url: [
+            'http://localhost:9000/*',
+            'http://localhost:9200/*',
+            'https://biblio-references-tool.onrender.com/*',
+        ],
+    });
+    return toolTab;
+}
+function displayPopupStatus(toolTab, isRunning) {
+    if (toolTab || isRunning) {
+        $('connection-status').textContent = 'Connected';
+    }
+    else {
+        $('connection-status').classList.toggle('status-disconnected');
+        $('status-dot').classList.toggle('status-dot-disconnected');
+        $('connection-status').textContent = 'Disconnected';
+        submitBtn.disabled = true;
+    }
+}
+// eslint-disable-next-line @typescript-eslint/no-misused-promises
+document.addEventListener('DOMContentLoaded', async () => {
+    const isRunning = await isElectronRunning();
+    const toolTab = await isToolTabOpen();
+    displayPopupStatus(toolTab, isRunning);
+});
 // Fermeture du popup
 $('cancel-btn').addEventListener('click', () => {
     window.close();
