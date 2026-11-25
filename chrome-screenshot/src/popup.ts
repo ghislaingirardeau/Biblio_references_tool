@@ -32,6 +32,8 @@ type ElementMap = {
   description: HTMLTextAreaElement;
 };
 
+import { ELECTRON_BRIDGE_URL } from './variables.js';
+
 // Helper DOM typé
 function $<K extends keyof ElementMap>(id: K): ElementMap[K] {
   const element = document.getElementById(id);
@@ -254,8 +256,6 @@ async function handleSubmit(): Promise<void> {
     submitBtn.textContent = 'Ajouter à mes références';
   }
 }
-
-const ELECTRON_BRIDGE_URL = 'http://127.0.0.1:32145';
 
 async function isElectronRunning() {
   try {

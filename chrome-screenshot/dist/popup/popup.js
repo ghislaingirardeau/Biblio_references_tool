@@ -1,4 +1,4 @@
-"use strict";
+import { ELECTRON_BRIDGE_URL } from './variables.js';
 // Helper DOM typé
 function $(id) {
     const element = document.getElementById(id);
@@ -152,7 +152,6 @@ async function handleSubmit() {
         submitBtn.textContent = 'Ajouter à mes références';
     }
 }
-const ELECTRON_BRIDGE_URL = 'http://127.0.0.1:32145';
 async function isElectronRunning() {
     try {
         const response = await fetch(`${ELECTRON_BRIDGE_URL}/health`, {
@@ -161,7 +160,7 @@ async function isElectronRunning() {
         return response.ok;
     }
     catch (error) {
-        console.error('Health check error:', error);
+        console.warn('Biblio electron is not open');
         return false;
     }
 }

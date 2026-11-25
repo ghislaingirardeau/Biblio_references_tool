@@ -201,7 +201,8 @@ chrome.commands.onCommand.addListener(async (command) => {
 });
 
 /* http://127.0.0.1:32145 est un serveur local créer par l'application ELectron */
-const ELECTRON_BRIDGE_URL = 'http://127.0.0.1:32145';
+
+import { ELECTRON_BRIDGE_URL } from './popup/variables.js';
 
 async function importWebReference(payload) {
   console.log('payload to importWebReference', payload);
