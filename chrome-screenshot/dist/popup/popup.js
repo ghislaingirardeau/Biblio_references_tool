@@ -140,7 +140,7 @@ async function handleSubmit() {
             .map((author) => author.trim())
             .filter(Boolean),
         description: $('description').value.trim(),
-        name: $('siteName').value.trim(),
+        siteName: $('siteName').value.trim(),
         accessDate: Date.now(),
     };
     if (!payload.title) {

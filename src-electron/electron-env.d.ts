@@ -1,4 +1,4 @@
-import type { WebReferencePayload } from 'src/types/API';
+import type { BibliographicEntry } from 'src/types/references';
 
 declare namespace NodeJS {
   interface ProcessEnv {
@@ -12,7 +12,7 @@ declare namespace NodeJS {
 export interface ElectronAPI {
   readClipboard: () => Promise<string>;
   getSnippingResult: () => Promise<string | null>;
-  onImportWebReference: (payload: WebReferencePayload) => null;
+  onImportWebReference: (payload: BibliographicEntry) => null;
 }
 
 declare global {

@@ -26,13 +26,17 @@ import { useProjectsStore } from 'src/stores/projects';
 import { storeToRefs } from 'pinia';
 import BreadCrumbWidget from 'src/components/BreadCrumbWidget.vue';
 import TheDrawer from 'src/components/TheDrawer.vue';
-import type { WebReferencePayload } from 'src/types/API';
 import { isElectron } from 'src/utils/useElectron';
+import type { BibliographicEntry } from 'src/types/references';
+import { useReferencesStore } from 'src/stores/references';
 
 const ProjectsStore = useProjectsStore();
-const { refreshKey } = storeToRefs(ProjectsStore);
+const { refreshKey, projectId } = storeToRefs(ProjectsStore);
+
+const ReferenceStore = useReferencesStore();
 
 const leftDrawerOpen = ref(false);
+const isLoading = ref(false);
 
 const route = useRoute();
 
@@ -45,16 +49,24 @@ const modalMode = computed(() => {
 onMounted(() => {
   if (isElectron) {
     const subscribeToWebReferenceImport = window.electronAPI.onImportWebReference as unknown as (
-      callback: (payload: WebReferencePayload) => void,
+      callback: (payload: BibliographicEntry) => void,
     ) => void;
 
     subscribeToWebReferenceImport((payload) => {
       console.log('Référence reçue depuis Chrome :', payload);
 
-      // Appeler ici ta fonction du store
+      void saveReferenceFromExtension(payload);
     });
   }
 });
+
+async function saveReferenceFromExtension(newReference: BibliographicEntry) {
+  isLoading.value = true;
+  newReference.id = 'reference_' + Date.now().toString();
+  newReference.project_id = projectId.value;
+  await ReferenceStore.add(newReference.type, newReference);
+  isLoading.value = false;
+}
 </script>
 
 <style lang="scss" scoped></style>

@@ -229,7 +229,7 @@ async function handleSubmit(): Promise<void> {
 
     description: $('description').value.trim(),
 
-    name: $('siteName').value.trim(),
+    siteName: $('siteName').value.trim(),
 
     accessDate: Date.now(),
   };

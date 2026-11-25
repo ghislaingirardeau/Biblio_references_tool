@@ -10,7 +10,6 @@ import {
 } from 'src/utils/useFirestore';
 import { watch } from 'vue';
 import { useQuotesStore } from './quotes';
-import { useRoute } from 'vue-router';
 
 const ProjectsStore = useProjectsStore();
 const { project, projectId } = storeToRefs(ProjectsStore);

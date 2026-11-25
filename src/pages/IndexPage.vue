@@ -18,7 +18,6 @@
 </template>
 
 <script setup lang="ts">
-import { storeToRefs } from 'pinia';
 import TreeProjectView from 'src/components/TreeProjectView.vue';
 import { useAuth } from 'src/stores/auth';
 

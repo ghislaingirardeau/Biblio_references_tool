@@ -28,6 +28,8 @@ le build d'electron, crée un dossier associé dans `dist/electron` avec un fich
 
 ## Extension chrome-screenshot
 
+/!\ Id de chrome est définie lors de l'installation manuelle, a adapté quand il est installé. Si extension est public, alors l'id sera unique
+
 Dev on extension: need to compile popup.ts to .js, :
 
 - open integrated terminal on **chrome-screenshot** folder
@@ -40,7 +42,7 @@ It's the extension used to extract text from copy or from image capture and to i
 - Si Biblio Tool est ouvert dans Chrome : communication avec l'onglet et utilisation de Firebase Auth.
 - Si Biblio Tool est ouvert dans Electron : communication avec le serveur local et utilisation de Firebase Auth dans Electron.
 
-requirement:
+_requirement:_
 
 - Install extension:
   - manage extension _ developper mode _ load unpacked \_ select the folder _chrome-extension_
