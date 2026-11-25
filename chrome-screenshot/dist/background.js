@@ -29,7 +29,7 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
   }
 
   // ==========================================
-  // ENVOI DE L'IMAGE VERS QUASAR
+  // ENVOI DE L'IMAGE VERS QUASAR - SEND TO CHROME TAB
   // ==========================================
 
   if (message.type === 'SEND_TO_QUASAR') {
@@ -69,18 +69,16 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
   }
 
   // ==========================================
-  // TEXTE SÉLECTIONNÉ
+  // TEXTE SÉLECTIONNÉ - SEND TO CHROME TAB
   // ==========================================
 
   if (message.type === 'SEND_SELECTED_TEXT') {
-    const text = message.text;
+    const { text, hostname } = message;
 
     if (!text) {
       console.warn('Aucun texte reçu');
       return;
     }
-
-    console.log('Texte sélectionné :', text);
 
     // Cherche ton application Biblio Tool
     const tabs = await chrome.tabs.query({
@@ -91,20 +89,26 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
       ],
     });
 
-    console.log(tabs);
+    // IF TAB BIBLIO FOUND => SEND TO IT AND STOP
 
-    if (!tabs.length) {
-      console.error('Aucun onglet Biblio Tool trouvé');
+    if (tabs.length) {
+      const biblioTab = tabs[0];
+      chrome.tabs.sendMessage(biblioTab.id, {
+        type: 'SELECTED_TEXT_FOR_QUASAR',
+        text,
+        hostname,
+      });
       return;
     }
 
-    const quasarTab = tabs[0];
+    // ELSE TRY TO SEND TO BIBLIO ELECTRON
 
     try {
-      await chrome.tabs.sendMessage(quasarTab.id, {
-        type: 'SELECTED_TEXT_FOR_QUASAR',
+      const payload = {
         text,
-      });
+        hostname,
+      };
+      await importWebReference(payload);
     } catch (error) {
       console.error('Impossible de contacter Biblio Tool :', error);
     }

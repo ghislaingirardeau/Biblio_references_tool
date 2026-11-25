@@ -58,6 +58,7 @@ export interface BibliographicEntry {
   journal?: string;
   description?: string;
   siteName?: string;
+  hostname?: string;
   date?: string;
   page?: string;
   pages?: string;

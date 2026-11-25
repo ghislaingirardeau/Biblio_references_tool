@@ -141,6 +141,7 @@ async function handleSubmit() {
             .filter(Boolean),
         description: $('description').value.trim(),
         siteName: $('siteName').value.trim(),
+        hostname: $('page-domain').innerText.trim(),
         accessDate: Date.now(),
     };
     if (!payload.title) {

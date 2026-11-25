@@ -58,7 +58,7 @@
       <div v-else class="w-full">
         <q-input
           class="w-full"
-          :disable="reference === 'id'"
+          :disable="reference === 'id' || reference === 'hostname'"
           v-model="(editReference as any)[reference]"
           :label="formatLabel(reference)"
           bottom-slots

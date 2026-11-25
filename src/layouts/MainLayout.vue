@@ -55,7 +55,12 @@ onMounted(() => {
     subscribeToWebReferenceImport((payload) => {
       console.log('Référence reçue depuis Chrome :', payload);
 
-      void saveReferenceFromExtension(payload);
+      /* TODO 
+      Si c'est une reference => saveReferenceFromExtension
+      Si c'est une quote => trouve le site et enregistre (grace à hostname)
+      */
+
+      // void saveReferenceFromExtension(payload);
     });
   }
 });

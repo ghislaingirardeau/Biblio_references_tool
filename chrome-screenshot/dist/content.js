@@ -37,6 +37,7 @@ chrome.runtime.onMessage.addListener(async (message) => {
     chrome.runtime.sendMessage({
       type: 'SEND_SELECTED_TEXT',
       text: selectedText,
+      hostname: location.hostname,
     });
 
     return;

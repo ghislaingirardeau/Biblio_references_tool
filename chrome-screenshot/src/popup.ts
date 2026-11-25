@@ -231,6 +231,8 @@ async function handleSubmit(): Promise<void> {
 
     siteName: $('siteName').value.trim(),
 
+    hostname: $('page-domain').innerText.trim(),
+
     accessDate: Date.now(),
   };
 

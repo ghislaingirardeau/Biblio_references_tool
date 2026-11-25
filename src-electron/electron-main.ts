@@ -64,23 +64,20 @@ const extensionBridge = createServer((req, res) => {
 
       const payload = JSON.parse(Buffer.concat(chunks).toString('utf-8'));
 
-      if (
-        !payload ||
-        typeof payload !== 'object' ||
-        typeof payload.title !== 'string' ||
-        typeof payload.URL !== 'string'
-      ) {
+      if (!payload || typeof payload !== 'object') {
         res.writeHead(400);
         res.end('Invalid payload');
         return;
       }
 
-      const pageUrl = new URL(payload.URL);
+      if (payload.URL) {
+        const pageUrl = new URL(payload.URL);
 
-      if (!['http:', 'https:'].includes(pageUrl.protocol)) {
-        res.writeHead(400);
-        res.end('Invalid URL');
-        return;
+        if (!['http:', 'https:'].includes(pageUrl.protocol)) {
+          res.writeHead(400);
+          res.end('Invalid URL');
+          return;
+        }
       }
 
       if (!mainWindow || mainWindow.isDestroyed()) {
