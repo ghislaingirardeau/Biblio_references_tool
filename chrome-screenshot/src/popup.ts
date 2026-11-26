@@ -25,6 +25,7 @@ type ElementMap = {
   'page-domain': HTMLDivElement;
   'status-dot': HTMLSpanElement;
   'connection-status': HTMLSpanElement;
+  'copy-text-btn': HTMLButtonElement;
   title: HTMLInputElement;
   authors: HTMLInputElement;
   url: HTMLInputElement;
@@ -49,12 +50,48 @@ function $<K extends keyof ElementMap>(id: K): ElementMap[K] {
 const form = $('reference-form');
 const submitBtn = $('submit-btn');
 
+const copyTextBtn = $('copy-text-btn');
+
 const errorMessage = $('error-message');
 const successMessage = $('success-message');
 
 let currentMetadata: PageMetadata | null = null;
 
 console.log('ts ready !');
+
+/* ----------------------------------------
+ADD QUOTE TO BIBLIO TOOL
+*/
+
+// Envoie du text copié à biblio tool
+copyTextBtn.addEventListener('click', () => {
+  void sendTextToServiceWorker();
+});
+
+async function sendTextToServiceWorker() {
+  try {
+    console.log('send copied text to biblio tool');
+
+    const [tab] = await chrome.tabs.query({
+      active: true,
+      currentWindow: true,
+    });
+
+    if (!tab) {
+      throw new Error('Aucun onglet actif');
+    }
+
+    await chrome.tabs.sendMessage(tab.id!, {
+      type: 'GET_SELECTED_TEXT',
+    });
+  } catch (error) {
+    console.error('Erreur envoi texte:', error);
+  }
+}
+
+/* ----------------------------------------
+ADD WEB REF TO BIBLIO TOOL
+*/
 
 // Affichage des messages
 function showMessage(element: HTMLDivElement, message: string): void {
@@ -199,27 +236,29 @@ async function handleSubmit(): Promise<void> {
   }
 
   const payload = {
-    type: 'web' as const,
+    reference: {
+      type: 'web' as const,
 
-    title: $('title').value.trim(),
+      title: $('title').value.trim(),
 
-    URL: $('url').value.trim(),
+      URL: $('url').value.trim(),
 
-    authors: $('authors')
-      .value.split(',')
-      .map((author) => author.trim())
-      .filter(Boolean),
+      authors: $('authors')
+        .value.split(',')
+        .map((author) => author.trim())
+        .filter(Boolean),
 
-    description: $('description').value.trim(),
+      description: $('description').value.trim(),
 
-    siteName: $('siteName').value.trim(),
+      siteName: $('siteName').value.trim(),
 
-    hostname: $('page-domain').innerText.trim(),
+      hostname: $('page-domain').innerText.trim(),
 
-    accessDate: Date.now(),
+      accessDate: Date.now(),
+    },
   };
 
-  if (!payload.title) {
+  if (!payload.reference.title) {
     showMessage(errorMessage, 'Le titre est obligatoire.');
     return;
   }
@@ -282,7 +321,7 @@ async function isToolTabOpen() {
   return toolTab;
 }
 
-function displayPopupStatus(toolTab: chrome.tabs.Tab, isRunning: boolean) {
+function displayPopupStatus(toolTab: chrome.tabs.Tab | undefined, isRunning: boolean) {
   if (toolTab || isRunning) {
     $('connection-status').textContent = 'Connected';
   } else {

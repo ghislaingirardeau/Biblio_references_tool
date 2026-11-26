@@ -69,10 +69,12 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
   }
 
   // ==========================================
-  // TEXTE SÉLECTIONNÉ - SEND TO CHROME TAB
+  // TEXTE SÉLECTIONNÉ - SEND TO CHROME TAB OR ELECTRON
   // ==========================================
 
   if (message.type === 'SEND_SELECTED_TEXT') {
+    console.log('SEND_SELECTED_TEXT from background.js');
+
     const { text, hostname } = message;
 
     if (!text) {
@@ -105,8 +107,10 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
 
     try {
       const payload = {
-        text,
-        hostname,
+        quote: {
+          text,
+          hostname,
+        },
       };
       await importWebReference(payload);
     } catch (error) {

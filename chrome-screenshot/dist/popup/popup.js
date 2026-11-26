@@ -10,10 +10,39 @@ function $(id) {
 // Éléments principaux
 const form = $('reference-form');
 const submitBtn = $('submit-btn');
+const copyTextBtn = $('copy-text-btn');
 const errorMessage = $('error-message');
 const successMessage = $('success-message');
 let currentMetadata = null;
 console.log('ts ready !');
+/* ----------------------------------------
+ADD QUOTE TO BIBLIO TOOL
+*/
+// Envoie du text copié à biblio tool
+copyTextBtn.addEventListener('click', () => {
+    void sendTextToServiceWorker();
+});
+async function sendTextToServiceWorker() {
+    try {
+        console.log('send copied text to biblio tool');
+        const [tab] = await chrome.tabs.query({
+            active: true,
+            currentWindow: true,
+        });
+        if (!tab) {
+            throw new Error('Aucun onglet actif');
+        }
+        await chrome.tabs.sendMessage(tab.id, {
+            type: 'GET_SELECTED_TEXT',
+        });
+    }
+    catch (error) {
+        console.error('Erreur envoi texte:', error);
+    }
+}
+/* ----------------------------------------
+ADD WEB REF TO BIBLIO TOOL
+*/
 // Affichage des messages
 function showMessage(element, message) {
     errorMessage.classList.add('hidden');
@@ -115,19 +144,21 @@ async function handleSubmit() {
         return;
     }
     const payload = {
-        type: 'web',
-        title: $('title').value.trim(),
-        URL: $('url').value.trim(),
-        authors: $('authors')
-            .value.split(',')
-            .map((author) => author.trim())
-            .filter(Boolean),
-        description: $('description').value.trim(),
-        siteName: $('siteName').value.trim(),
-        hostname: $('page-domain').innerText.trim(),
-        accessDate: Date.now(),
+        reference: {
+            type: 'web',
+            title: $('title').value.trim(),
+            URL: $('url').value.trim(),
+            authors: $('authors')
+                .value.split(',')
+                .map((author) => author.trim())
+                .filter(Boolean),
+            description: $('description').value.trim(),
+            siteName: $('siteName').value.trim(),
+            hostname: $('page-domain').innerText.trim(),
+            accessDate: Date.now(),
+        },
     };
-    if (!payload.title) {
+    if (!payload.reference.title) {
         showMessage(errorMessage, 'Le titre est obligatoire.');
         return;
     }

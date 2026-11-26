@@ -8,12 +8,11 @@ let isSelecting = false;
 
 // ========================================
 // 1. Capture texte
+// If call chrome.tabs.sendMessage with 'GET_SELECTED_TEXT', get text and send to background.js with 'SEND_SELECTED_TEXT'
 // ========================================
 
 chrome.runtime.onMessage.addListener(async (message) => {
   console.log('Message reçu par content.js :', message);
-
-  /* On command press, get the text and send to the current tab */
 
   if (message.type === 'GET_SELECTED_TEXT') {
     const selection = window.getSelection();
@@ -34,7 +33,9 @@ chrome.runtime.onMessage.addListener(async (message) => {
       return;
     }
 
-    chrome.runtime.sendMessage({
+    console.log(selectedText);
+
+    await chrome.runtime.sendMessage({
       type: 'SEND_SELECTED_TEXT',
       text: selectedText,
       hostname: location.hostname,
@@ -43,7 +44,7 @@ chrome.runtime.onMessage.addListener(async (message) => {
     return;
   }
 
-  /* when current tab, received text, send to app tab*/
+  /* To send copied text to the tool tab */
 
   if (message.type === 'SELECTED_TEXT_FOR_QUASAR') {
     console.log('Texte reçu pour Biblio Tool :', message.text);
