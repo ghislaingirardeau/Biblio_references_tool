@@ -33,7 +33,7 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
   // ==========================================
 
   if (message.type === 'SEND_TO_QUASAR') {
-    const { image, hostname } = message;
+    const { image, hostname, href } = message;
 
     if (!image) {
       return;
@@ -55,6 +55,7 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
         type: 'SCREENSHOT_FOR_QUASAR',
         image,
         hostname,
+        href,
       });
       return;
     }
@@ -66,6 +67,7 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
         quote: {
           image,
           hostname,
+          href,
         },
       };
       await importWebReference(payload);
@@ -85,7 +87,7 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
   if (message.type === 'SEND_SELECTED_TEXT') {
     console.log('SEND_SELECTED_TEXT from background.js');
 
-    const { text, hostname } = message;
+    const { text, hostname, href } = message;
 
     if (!text) {
       console.warn('Aucun texte reçu');
@@ -109,6 +111,7 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
         type: 'SELECTED_TEXT_FOR_QUASAR',
         text,
         hostname,
+        href,
       });
       return;
     }
@@ -120,6 +123,7 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
         quote: {
           text,
           hostname,
+          href,
         },
       };
       await importWebReference(payload);

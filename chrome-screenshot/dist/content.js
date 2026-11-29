@@ -37,6 +37,7 @@ chrome.runtime.onMessage.addListener(async (message) => {
       type: 'SEND_SELECTED_TEXT',
       text: selectedText,
       hostname: location.hostname,
+      href: location.href,
     });
 
     return;
@@ -319,6 +320,7 @@ function sendToQuasar(image) {
     type: 'SEND_TO_QUASAR',
     image,
     hostname: location.hostname,
+    href: location.href,
   });
 }
 

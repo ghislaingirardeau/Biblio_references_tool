@@ -59,6 +59,8 @@ onMounted(() => {
       */
 
       if ('reference' in payload) {
+        console.log('Référence reçue depuis Chrome :', payload);
+
         void saveReferenceFromExtension(payload.reference);
       }
 
