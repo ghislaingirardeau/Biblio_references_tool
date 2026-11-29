@@ -154,11 +154,11 @@ export const getReferencesByProject = async (projectId: string) => {
     const data = doc.data() as BibliographicEntry;
     const type = data.type;
 
-    if (!biblioData[type]) {
-      biblioData[type] = [];
+    if (!biblioData[type!]) {
+      biblioData[type!] = [];
     }
 
-    biblioData[type].push({
+    biblioData[type!]!.push({
       ...data,
     });
   });

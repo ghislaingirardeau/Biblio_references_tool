@@ -6,7 +6,7 @@
 import { storeToRefs } from 'pinia';
 import { useProjectsStore } from 'src/stores/projects';
 import { useQuotesStore } from 'src/stores/quotes';
-import type { ReferencesType } from 'src/types/references';
+import type { References, ReferencesType } from 'src/types/references';
 import { useDesktop } from 'src/utils/useElectron';
 import { useRoute } from 'vue-router';
 
@@ -33,7 +33,7 @@ const createNewQuote = async () => {
 async function saveQuote() {
   await QuotesStore.addQuote(
     projectId.value,
-    route.params.type as keyof ReferencesType,
+    route.params.type as keyof References,
     encodeURIComponent(route.params.id as string),
   );
   loadingQuotes.value = false;

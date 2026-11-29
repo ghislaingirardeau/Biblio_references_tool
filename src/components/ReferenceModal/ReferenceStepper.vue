@@ -67,7 +67,7 @@
 <script setup lang="ts">
 import { useModalReferenceStore } from 'src/stores/modalReferences';
 import { useReferencesStore } from 'src/stores/references';
-import type { BibliographicEntry } from 'src/types/references';
+import type { BibliographicEntry, References } from 'src/types/references';
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import BarcodeDetection from './BarcodeDetection.vue';
@@ -101,7 +101,7 @@ const newReference = ref<BibliographicEntry>({
   id: null,
   project_id: null,
   title: '',
-  type: '',
+  type: null,
 });
 
 const isbnRegex = /^(97(8|9))?\d{9}(\d|X)$/i;
@@ -138,9 +138,9 @@ async function saveReference() {
   if (!newReference.value.id) newReference.value.id = 'reference_' + Date.now().toString();
   newReference.value.project_id = projectId.value;
   if (!newReference.value.type || !newReference.value.type.length) {
-    newReference.value.type = route.params.type as string;
+    newReference.value.type = route.params.type as keyof References;
   }
-  await ReferenceStore.add(route.params.type as string, newReference.value);
+  await ReferenceStore.add(route.params.type as keyof References, newReference.value);
   modalReferenceStore.reset();
   restoreReferenceBase();
   isLoading.value = false;

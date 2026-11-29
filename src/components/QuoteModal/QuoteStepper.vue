@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 import { useModalReferenceStore } from 'src/stores/modalReferences';
-import type { ReferencesType } from 'src/types/references';
+import type { References, ReferencesType } from 'src/types/references';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useIsMobile } from 'src/utils/useDeviceInfo';
@@ -62,7 +62,7 @@ async function saveQuote() {
 
   await QuotesStore.addQuote(
     projectId.value,
-    route.params.type as keyof ReferencesType,
+    route.params.type as keyof References,
     encodeURIComponent(route.params.id as string),
   );
   modalReferenceStore.reset();

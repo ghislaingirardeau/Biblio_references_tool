@@ -27,6 +27,13 @@ export type ReferencesType = readonly [
   'legislation',
 ];
 
+export interface webQuote {
+  text?: string;
+  hostname: string;
+  href: string;
+  image?: string;
+}
+
 export interface Quote {
   id: string | null;
   page?: string;
@@ -34,7 +41,7 @@ export interface Quote {
   tag?: string[] | null;
   reference_id: string | null;
   project_id: string | null;
-  fromType: null | keyof ReferencesType;
+  fromType: null | keyof References;
   imageUrl?: string;
   publicId?: string;
 }
@@ -48,7 +55,7 @@ export interface BibliographicEntry {
   id: string | null;
   project_id: string | null;
   title: string;
-  type: string;
+  type: null | keyof References;
   tags?: string[];
   subtitle?: string;
   authors?: Authors[];

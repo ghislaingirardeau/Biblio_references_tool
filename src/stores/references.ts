@@ -49,12 +49,12 @@ export const useReferencesStore = defineStore('ReferencesStore', () => {
     }
   }
 
-  async function add(type: string, reference: BibliographicEntry) {
-    const typeReferences = references.value[type as keyof References];
+  async function add(type: keyof References, reference: BibliographicEntry) {
+    const typeReferences = references.value[type];
     if (typeReferences) {
       typeReferences.unshift(reference);
     } else {
-      references.value[type as keyof References] = [reference];
+      references.value[type] = [reference];
     }
     await saveReferenceFirestore(reference);
   }
@@ -73,6 +73,10 @@ export const useReferencesStore = defineStore('ReferencesStore', () => {
     if (find) {
       filterReferences.value = [find];
     }
+  }
+
+  function findWeb(hostname: string, url: string) {
+    return references.value['web']!.find((q) => q.hostname === hostname && q.URL === url);
   }
 
   function filter(type: string, query: string) {
@@ -149,6 +153,7 @@ export const useReferencesStore = defineStore('ReferencesStore', () => {
     remove,
     filterReferences,
     find,
+    findWeb,
     filter,
     resetFilter,
   };

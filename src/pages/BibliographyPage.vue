@@ -73,7 +73,7 @@ const showEditModal = ref(false);
 const selectedReference = ref<BibliographicEntry>({
   id: null,
   title: '',
-  type: '',
+  type: null,
   project_id: null,
 });
 

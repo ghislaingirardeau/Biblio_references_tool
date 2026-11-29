@@ -2,7 +2,7 @@
 
 <script setup lang="ts">
 import { useQuotesStore } from 'src/stores/quotes';
-import type { Quote, ReferencesType } from 'src/types/references';
+import type { Quote, References, ReferencesType } from 'src/types/references';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useSentToOcr } from 'src/utils/useSentToOcr';
@@ -76,7 +76,7 @@ async function processScreenshot(event: any) {
 async function saveQuote() {
   await QuotesStore.addQuote(
     projectId.value,
-    route.params.type as keyof ReferencesType,
+    route.params.type as keyof References,
     encodeURIComponent(route.params.id as string),
   );
   loadingQuotes.value = false;

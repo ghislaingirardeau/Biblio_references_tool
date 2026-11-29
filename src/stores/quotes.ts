@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import type { Quote, ReferencesType } from 'src/types/references';
+import type { Quote, References, ReferencesType } from 'src/types/references';
 import {
   getQuotesByProject,
   removeQuoteFirestore,
@@ -47,7 +47,7 @@ export const useQuotesStore = defineStore('QuotesStore', () => {
     loadingQuotes.value = false;
   }
 
-  async function addQuote(projectId: string, type: keyof ReferencesType, id: string) {
+  async function addQuote(projectId: string, type: keyof References, id: string) {
     try {
       newQuote.value.id = 'quote_' + Date.now().toString();
       newQuote.value.project_id = projectId;

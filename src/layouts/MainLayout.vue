@@ -27,13 +27,17 @@ import { storeToRefs } from 'pinia';
 import BreadCrumbWidget from 'src/components/BreadCrumbWidget.vue';
 import TheDrawer from 'src/components/TheDrawer.vue';
 import { isElectron } from 'src/utils/useElectron';
-import type { BibliographicEntry } from 'src/types/references';
+import type { BibliographicEntry, Quote, webQuote } from 'src/types/references';
 import { useReferencesStore } from 'src/stores/references';
+import { useQuotesStore } from 'src/stores/quotes';
+import { useSentToOcr } from 'src/utils/useSentToOcr';
 
 const ProjectsStore = useProjectsStore();
 const { refreshKey, projectId } = storeToRefs(ProjectsStore);
 
 const ReferenceStore = useReferencesStore();
+const QuotesStore = useQuotesStore();
+const { newQuote } = storeToRefs(QuotesStore);
 
 const leftDrawerOpen = ref(false);
 const isLoading = ref(false);
@@ -49,15 +53,10 @@ const modalMode = computed(() => {
 onMounted(() => {
   if (isElectron) {
     const subscribeToWebReferenceImport = window.electronAPI.onImportWebReference as unknown as (
-      callback: (payload: { reference: BibliographicEntry }) => void,
+      callback: (payload: { reference: BibliographicEntry } | { quote: webQuote }) => void,
     ) => void;
 
     subscribeToWebReferenceImport((payload) => {
-      /* TODO 
-      Si c'est une reference => saveReferenceFromExtension
-      Si c'est une quote => trouve le site et enregistre (grace à hostname)
-      */
-
       if ('reference' in payload) {
         console.log('Référence reçue depuis Chrome :', payload);
 
@@ -66,6 +65,30 @@ onMounted(() => {
 
       if ('quote' in payload) {
         console.log('Référence reçue depuis Chrome :', payload);
+
+        const { text, image, hostname, href } = payload.quote;
+
+        const webReference = ReferenceStore.findWeb(hostname, href);
+        console.log(webReference);
+        if (!webReference) {
+          console.warn('web reference not found');
+          // TODO : alert user that the reference he want to save does not exist
+          return;
+        }
+
+        if (text) {
+          void saveQuoteFromTextExtension(webReference, text);
+          return;
+        }
+
+        if (image) {
+          void (async () => {
+            const { text } = await useSentToOcr(image, '/ocrCaptureTesseract');
+            await saveQuoteFromTextExtension(webReference, text);
+          })();
+
+          return;
+        }
       }
     });
   }
@@ -75,8 +98,13 @@ async function saveReferenceFromExtension(newReference: BibliographicEntry) {
   isLoading.value = true;
   newReference.id = 'reference_' + Date.now().toString();
   newReference.project_id = projectId.value;
-  await ReferenceStore.add(newReference.type, newReference);
+  await ReferenceStore.add(newReference.type!, newReference);
   isLoading.value = false;
+}
+
+async function saveQuoteFromTextExtension(webReference: BibliographicEntry, text: string) {
+  newQuote.value.content = text;
+  await QuotesStore.addQuote(projectId.value, webReference.type!, webReference.id!);
 }
 </script>
 
