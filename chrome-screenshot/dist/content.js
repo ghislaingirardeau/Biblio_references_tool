@@ -33,8 +33,6 @@ chrome.runtime.onMessage.addListener(async (message) => {
       return;
     }
 
-    console.log(selectedText);
-
     await chrome.runtime.sendMessage({
       type: 'SEND_SELECTED_TEXT',
       text: selectedText,
@@ -320,6 +318,7 @@ function sendToQuasar(image) {
   chrome.runtime.sendMessage({
     type: 'SEND_TO_QUASAR',
     image,
+    hostname: location.hostname,
   });
 }
 

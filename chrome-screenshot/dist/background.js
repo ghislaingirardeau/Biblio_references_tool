@@ -33,7 +33,7 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
   // ==========================================
 
   if (message.type === 'SEND_TO_QUASAR') {
-    const image = message.image;
+    const { image, hostname } = message;
 
     if (!image) {
       return;
@@ -47,18 +47,28 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
       ],
     });
 
-    if (!tabs.length) {
-      console.warn('Aucun onglet Biblio Tool trouvé');
+    // IF TAB BIBLIO FOUND => SEND TO IT AND STOP
+
+    if (tabs.length) {
+      const biblioTab = tabs[0];
+      chrome.tabs.sendMessage(biblioTab.id, {
+        type: 'SCREENSHOT_FOR_QUASAR',
+        image,
+        hostname,
+      });
       return;
     }
 
-    const quasarTab = tabs[0];
+    // ELSE TRY TO SEND TO BIBLIO ELECTRON
 
     try {
-      await chrome.tabs.sendMessage(quasarTab.id, {
-        type: 'SCREENSHOT_FOR_QUASAR',
-        image,
-      });
+      const payload = {
+        quote: {
+          image,
+          hostname,
+        },
+      };
+      await importWebReference(payload);
 
       console.log('Capture envoyée à Quasar');
     } catch (error) {
@@ -149,11 +159,35 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
   }
 });
 
+/* http://127.0.0.1:32145 est un serveur local créer par l'application ELectron */
+
+import { ELECTRON_BRIDGE_URL } from './popup/variables.js';
+
+async function importWebReference(payload) {
+  console.log('payload to importWebReference', payload);
+
+  const response = await fetch(`${ELECTRON_BRIDGE_URL}/import-reference`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || 'Erreur de transmission vers Electron.');
+  }
+
+  return result;
+}
+
 // ==========================================
 // RACCOURCIS CLAVIER
 // ==========================================
 
-chrome.commands.onCommand.addListener(async (command) => {
+/* chrome.commands.onCommand.addListener(async (command) => {
   console.log('Commande reçue :', command);
 
   const [tab] = await chrome.tabs.query({
@@ -202,27 +236,4 @@ chrome.commands.onCommand.addListener(async (command) => {
 
     return;
   }
-});
-
-/* http://127.0.0.1:32145 est un serveur local créer par l'application ELectron */
-
-import { ELECTRON_BRIDGE_URL } from './popup/variables.js';
-
-async function importWebReference(payload) {
-  console.log('payload to importWebReference', payload);
-  const response = await fetch(`${ELECTRON_BRIDGE_URL}/import-reference`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
-
-  const result = await response.json();
-
-  if (!response.ok) {
-    throw new Error(result.error || 'Erreur de transmission vers Electron.');
-  }
-
-  return result;
-}
+}); */

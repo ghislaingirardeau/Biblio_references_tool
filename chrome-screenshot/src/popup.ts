@@ -26,6 +26,7 @@ type ElementMap = {
   'status-dot': HTMLSpanElement;
   'connection-status': HTMLSpanElement;
   'copy-text-btn': HTMLButtonElement;
+  'capture-btn': HTMLButtonElement;
   title: HTMLInputElement;
   authors: HTMLInputElement;
   url: HTMLInputElement;
@@ -51,6 +52,7 @@ const form = $('reference-form');
 const submitBtn = $('submit-btn');
 
 const copyTextBtn = $('copy-text-btn');
+const captureBtn = $('capture-btn');
 
 const errorMessage = $('error-message');
 const successMessage = $('success-message');
@@ -63,6 +65,34 @@ console.log('ts ready !');
 ADD QUOTE TO BIBLIO TOOL
 */
 
+// Open capture tool to OCR text
+captureBtn.addEventListener('click', () => {
+  void openCaptureTool();
+});
+
+async function openCaptureTool() {
+  try {
+    console.log('capture tool');
+
+    const [tab] = await chrome.tabs.query({
+      active: true,
+      currentWindow: true,
+    });
+
+    if (!tab) {
+      throw new Error('Aucun onglet actif');
+    }
+
+    await chrome.tabs.sendMessage(tab.id!, {
+      type: 'START_CAPTURE',
+    });
+
+    window.close();
+  } catch (error) {
+    console.error('Error open capture tool:', error);
+  }
+}
+
 // Envoie du text copié à biblio tool
 copyTextBtn.addEventListener('click', () => {
   void sendTextToServiceWorker();
@@ -70,8 +100,6 @@ copyTextBtn.addEventListener('click', () => {
 
 async function sendTextToServiceWorker() {
   try {
-    console.log('send copied text to biblio tool');
-
     const [tab] = await chrome.tabs.query({
       active: true,
       currentWindow: true,

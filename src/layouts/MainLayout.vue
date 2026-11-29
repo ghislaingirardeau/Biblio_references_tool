@@ -49,18 +49,22 @@ const modalMode = computed(() => {
 onMounted(() => {
   if (isElectron) {
     const subscribeToWebReferenceImport = window.electronAPI.onImportWebReference as unknown as (
-      callback: (payload: BibliographicEntry) => void,
+      callback: (payload: { reference: BibliographicEntry }) => void,
     ) => void;
 
     subscribeToWebReferenceImport((payload) => {
-      console.log('Référence reçue depuis Chrome :', payload);
-
       /* TODO 
       Si c'est une reference => saveReferenceFromExtension
       Si c'est une quote => trouve le site et enregistre (grace à hostname)
       */
 
-      // void saveReferenceFromExtension(payload);
+      if ('reference' in payload) {
+        void saveReferenceFromExtension(payload.reference);
+      }
+
+      if ('quote' in payload) {
+        console.log('Référence reçue depuis Chrome :', payload);
+      }
     });
   }
 });

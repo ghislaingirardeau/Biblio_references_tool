@@ -11,6 +11,7 @@ function $(id) {
 const form = $('reference-form');
 const submitBtn = $('submit-btn');
 const copyTextBtn = $('copy-text-btn');
+const captureBtn = $('capture-btn');
 const errorMessage = $('error-message');
 const successMessage = $('success-message');
 let currentMetadata = null;
@@ -18,6 +19,29 @@ console.log('ts ready !');
 /* ----------------------------------------
 ADD QUOTE TO BIBLIO TOOL
 */
+// Open capture tool to OCR text
+captureBtn.addEventListener('click', () => {
+    void openCaptureTool();
+});
+async function openCaptureTool() {
+    try {
+        console.log('capture tool');
+        const [tab] = await chrome.tabs.query({
+            active: true,
+            currentWindow: true,
+        });
+        if (!tab) {
+            throw new Error('Aucun onglet actif');
+        }
+        await chrome.tabs.sendMessage(tab.id, {
+            type: 'START_CAPTURE',
+        });
+        window.close();
+    }
+    catch (error) {
+        console.error('Erreur envoi texte:', error);
+    }
+}
 // Envoie du text copié à biblio tool
 copyTextBtn.addEventListener('click', () => {
     void sendTextToServiceWorker();
