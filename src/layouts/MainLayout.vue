@@ -76,6 +76,8 @@ onMounted(() => {
           return;
         }
 
+        QuotesStore.resetNewQuote();
+
         if (text) {
           void saveQuoteFromTextExtension(webReference, text);
           return;
