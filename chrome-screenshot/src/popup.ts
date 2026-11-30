@@ -27,6 +27,8 @@ type ElementMap = {
   'connection-status': HTMLSpanElement;
   'copy-text-btn': HTMLButtonElement;
   'capture-btn': HTMLButtonElement;
+  'popup-error-message': HTMLDivElement;
+  'page-info': HTMLDivElement;
   title: HTMLInputElement;
   authors: HTMLInputElement;
   url: HTMLInputElement;
@@ -56,6 +58,10 @@ const captureBtn = $('capture-btn');
 
 const errorMessage = $('error-message');
 const successMessage = $('success-message');
+
+const pageInfo = $('page-info');
+
+const popupErrorMessage = $('popup-error-message');
 
 let currentMetadata: PageMetadata | null = null;
 
@@ -130,6 +136,10 @@ function showMessage(element: HTMLDivElement, message: string): void {
   element.classList.remove('hidden');
 }
 
+/* ----------------------------------------
+GET METADATA 1 DISPLAY POPUP
+*/
+
 // Récupération des métadonnées de la page
 async function getPageMetadata(): Promise<PageMetadata> {
   const [tab] = await chrome.tabs.query({
@@ -142,7 +152,8 @@ async function getPageMetadata(): Promise<PageMetadata> {
   }
 
   if (tab && !/^https?:\/\//i.test(tab.url as string)) {
-    throw new Error('Cette page ne permet pas la récupération des informations.');
+    hideForm('Impossible to use extension: it has to be a website !');
+    pageInfo.classList.add('hidden');
   }
 
   const results = await chrome.scripting.executeScript({
@@ -232,6 +243,14 @@ async function init(): Promise<void> {
 
     showMessage(errorMessage, error instanceof Error ? error.message : 'Erreur de récupération.');
   }
+}
+
+function hideForm(message: string) {
+  form.classList.add('hidden');
+  popupErrorMessage.classList.remove('hidden');
+  popupErrorMessage.textContent = message;
+  copyTextBtn.disabled = true;
+  captureBtn.disabled = true;
 }
 
 // Soumission du formulaire
@@ -338,7 +357,7 @@ async function isElectronRunning() {
 }
 
 async function isToolTabOpen() {
-  const [toolTab] = await chrome.tabs.query({
+  const [biblioToolTab] = await chrome.tabs.query({
     url: [
       'http://localhost:9000/*',
       'http://localhost:9200/*',
@@ -346,26 +365,26 @@ async function isToolTabOpen() {
     ],
   });
 
-  return toolTab;
+  return biblioToolTab;
 }
 
-function displayPopupStatus(toolTab: chrome.tabs.Tab | undefined, isRunning: boolean) {
-  if (toolTab || isRunning) {
+function displayPopupStatus(biblioToolTab: chrome.tabs.Tab | undefined, isBiblioRunning: boolean) {
+  if (biblioToolTab || isBiblioRunning) {
     $('connection-status').textContent = 'Connected';
   } else {
     $('connection-status').classList.toggle('status-disconnected');
     $('status-dot').classList.toggle('status-dot-disconnected');
     $('connection-status').textContent = 'Disconnected';
-    submitBtn.disabled = true;
+    hideForm('Open biblio tool to be connected and use !');
   }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-misused-promises
 document.addEventListener('DOMContentLoaded', async () => {
-  const isRunning = await isElectronRunning();
-  const toolTab = await isToolTabOpen();
+  const isBiblioRunning = await isElectronRunning();
+  const biblioToolTab = await isToolTabOpen();
 
-  displayPopupStatus(toolTab, isRunning);
+  displayPopupStatus(biblioToolTab, isBiblioRunning);
 });
 
 // Fermeture du popup

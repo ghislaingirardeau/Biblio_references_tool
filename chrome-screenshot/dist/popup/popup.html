@@ -25,12 +25,7 @@
         <button id="capture-btn" class="btn-primary">Capture Image & extract text</button>
       </section>
 
-      <section class="page-info">
-        <div class="section-heading">
-          <h1>Nouvelle référence</h1>
-          <span class="type-badge">WEB</span>
-        </div>
-
+      <section id="page-info" class="page-info">
         <div class="page-preview">
           <div class="page-icon">🌐</div>
           <div class="page-details">
@@ -39,6 +34,8 @@
           </div>
         </div>
       </section>
+
+      <div id="popup-error-message" class="message error hidden"></div>
 
       <form id="reference-form">
         <div class="field">
@@ -69,7 +66,7 @@
 
         <div class="field">
           <label for="url">URL</label>
-          <input id="url" name="url" type="url" required />
+          <input id="url" name="url" type="url" required disabled />
         </div>
 
         <div id="error-message" class="message error hidden"></div>

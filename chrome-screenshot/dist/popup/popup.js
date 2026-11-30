@@ -14,6 +14,8 @@ const copyTextBtn = $('copy-text-btn');
 const captureBtn = $('capture-btn');
 const errorMessage = $('error-message');
 const successMessage = $('success-message');
+const pageInfo = $('page-info');
+const popupErrorMessage = $('popup-error-message');
 let currentMetadata = null;
 console.log('ts ready !');
 /* ----------------------------------------
@@ -39,7 +41,7 @@ async function openCaptureTool() {
         window.close();
     }
     catch (error) {
-        console.error('Erreur envoi texte:', error);
+        console.error('Error open capture tool:', error);
     }
 }
 // Envoie du text copié à biblio tool
@@ -48,7 +50,6 @@ copyTextBtn.addEventListener('click', () => {
 });
 async function sendTextToServiceWorker() {
     try {
-        console.log('send copied text to biblio tool');
         const [tab] = await chrome.tabs.query({
             active: true,
             currentWindow: true,
@@ -74,6 +75,9 @@ function showMessage(element, message) {
     element.textContent = message;
     element.classList.remove('hidden');
 }
+/* ----------------------------------------
+GET METADATA 1 DISPLAY POPUP
+*/
 // Récupération des métadonnées de la page
 async function getPageMetadata() {
     const [tab] = await chrome.tabs.query({
@@ -84,7 +88,8 @@ async function getPageMetadata() {
         throw new Error('Impossible de récupérer la page.');
     }
     if (tab && !/^https?:\/\//i.test(tab.url)) {
-        throw new Error('Cette page ne permet pas la récupération des informations.');
+        hideForm('Impossible to use extension: it has to be a website !');
+        pageInfo.classList.add('hidden');
     }
     const results = await chrome.scripting.executeScript({
         target: { tabId: tab?.id },
@@ -142,6 +147,13 @@ async function init() {
         $('page-title').textContent = 'Page inaccessible';
         showMessage(errorMessage, error instanceof Error ? error.message : 'Erreur de récupération.');
     }
+}
+function hideForm(message) {
+    form.classList.add('hidden');
+    popupErrorMessage.classList.remove('hidden');
+    popupErrorMessage.textContent = message;
+    copyTextBtn.disabled = true;
+    captureBtn.disabled = true;
 }
 // Soumission du formulaire
 form.addEventListener('submit', (event) => {
@@ -220,31 +232,31 @@ async function isElectronRunning() {
     }
 }
 async function isToolTabOpen() {
-    const [toolTab] = await chrome.tabs.query({
+    const [biblioToolTab] = await chrome.tabs.query({
         url: [
             'http://localhost:9000/*',
             'http://localhost:9200/*',
             'https://biblio-references-tool.onrender.com/*',
         ],
     });
-    return toolTab;
+    return biblioToolTab;
 }
-function displayPopupStatus(toolTab, isRunning) {
-    if (toolTab || isRunning) {
+function displayPopupStatus(biblioToolTab, isBiblioRunning) {
+    if (biblioToolTab || isBiblioRunning) {
         $('connection-status').textContent = 'Connected';
     }
     else {
         $('connection-status').classList.toggle('status-disconnected');
         $('status-dot').classList.toggle('status-dot-disconnected');
         $('connection-status').textContent = 'Disconnected';
-        submitBtn.disabled = true;
+        hideForm('Open biblio tool to be connected and use !');
     }
 }
 // eslint-disable-next-line @typescript-eslint/no-misused-promises
 document.addEventListener('DOMContentLoaded', async () => {
-    const isRunning = await isElectronRunning();
-    const toolTab = await isToolTabOpen();
-    displayPopupStatus(toolTab, isRunning);
+    const isBiblioRunning = await isElectronRunning();
+    const biblioToolTab = await isToolTabOpen();
+    displayPopupStatus(biblioToolTab, isBiblioRunning);
 });
 // Fermeture du popup
 $('cancel-btn').addEventListener('click', () => {

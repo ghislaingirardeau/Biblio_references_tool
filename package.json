@@ -20,7 +20,8 @@
     "postinstall": "quasar prepare",
     "start": "node server/index.js",
     "start:dev": "node --watch server/index.js",
-    "watch": "tsc --watch"
+    "watch": "tsc --watch",
+    "tsc": "npx tsc"
   },
   "dependencies": {
     "@google-cloud/vision": "^5.3.1",
