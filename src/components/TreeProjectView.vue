@@ -13,7 +13,19 @@
         v-model:expanded="expandedKeys"
         selected-color="primary"
         class="cursor-pointer"
-      />
+      >
+        <template #default-header="prop">
+          <div
+            class="full-width"
+            :class="{
+              'cursor-default': !prop.node.selectable,
+            }"
+            @click="handleReferenceLabel($event, prop.node.selectable)"
+          >
+            {{ prop.node.label }}
+          </div>
+        </template>
+      </q-tree>
     </transition>
   </q-card-section>
   <q-inner-loading :showing="loadingReferences || !tree || isFetchingData">
@@ -46,6 +58,13 @@ function resetFilter() {
   filter.value = '';
   filterRef.value!.focus();
 }
+
+function handleReferenceLabel(e: Event, selectable: boolean) {
+  if (!selectable) {
+    e.stopPropagation();
+    return;
+  }
+}
 </script>
 
 <style scoped lang="scss">
@@ -54,6 +73,9 @@ function resetFilter() {
   .q-tree__spinner {
     font-size: 20px;
     color: teal;
+  }
+  .q-tree > .q-tree__node--parent:first-child > .q-tree__node-header > i.q-tree__arrow {
+    display: none;
   }
 }
 </style>

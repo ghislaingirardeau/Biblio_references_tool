@@ -14,10 +14,10 @@
       :filter="filter"
     >
       <template #default-header="prop">
-        <div class="row items-center justify-between full-width">
+        <div class="flex flex-center no-wrap justify-between full-width">
           <div
             v-if="prop.node.label.length"
-            class="cursor-default"
+            class="cursor-default full-width"
             :class="{
               'tree__label--selectable': prop.node.selectable,
               'hover:underline': prop.node.selectable,
