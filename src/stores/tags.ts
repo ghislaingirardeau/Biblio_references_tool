@@ -88,7 +88,6 @@ export const useTagsStore = defineStore('TagsStore', () => {
     }
     if (type === 'quotes') {
       resultTagFilter.value.list = quotes.value.filter((quote) => quote.tag?.includes(tag));
-      console.log(resultTagFilter.value);
     }
   }
 
