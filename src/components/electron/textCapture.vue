@@ -1,7 +1,8 @@
 <template>
   <q-btn
     v-if="isElectron"
-    label="Add quote from capture"
+    label="Add from screenshot"
+    color="primary"
     @click="retrieveCapture"
     :loading="isProcessing"
     :disable="isProcessing"

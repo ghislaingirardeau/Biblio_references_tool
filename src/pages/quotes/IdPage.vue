@@ -1,15 +1,17 @@
 <template>
   <q-page class="p-2">
-    <q-toggle
-      v-if="quotes && quotes.length && !loadingQuotes"
-      v-model="isQuoteExpanded"
-      color="primary"
-      label="Expand quote"
-      left-label
-    />
-    <ElementFromExtension />
-    <TextClipboard v-if="!loadingQuotes" />
-    <TextCapture v-if="!loadingQuotes" />
+    <div class="flex">
+      <ElementFromExtension />
+      <TextClipboard v-if="!loadingQuotes" />
+      <TextCapture v-if="!loadingQuotes" class="mx-6" />
+      <q-toggle
+        v-if="quotes && quotes.length && !loadingQuotes"
+        v-model="isQuoteExpanded"
+        color="primary"
+        label="Expand quote"
+        left-label
+      />
+    </div>
 
     <div v-if="loadingQuotes" class="col-12 flex justify-center">
       <q-spinner color="primary" size="3em" />

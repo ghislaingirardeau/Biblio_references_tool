@@ -1,12 +1,12 @@
 <template>
-  <q-btn v-if="isElectron" label="Add quote from clipboard" @click="createNewQuote" />
+  <q-btn v-if="isElectron" color="primary" label="Add from copy text" @click="createNewQuote" />
 </template>
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
 import { useProjectsStore } from 'src/stores/projects';
 import { useQuotesStore } from 'src/stores/quotes';
-import type { References, ReferencesType } from 'src/types/references';
+import type { References } from 'src/types/references';
 import { useDesktop } from 'src/utils/useElectron';
 import { useRoute } from 'vue-router';
 
