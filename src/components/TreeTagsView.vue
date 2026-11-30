@@ -22,7 +22,7 @@
               'tree__label--selectable': prop.node.selectable,
               'hover:underline': prop.node.selectable,
             }"
-            @click="sendFilterTagToStore($event, prop.node.label)"
+            @click="sendFilterTagToStore($event, prop.node)"
           >
             {{ prop.node.label }}
           </div>
@@ -97,10 +97,12 @@ function createTag(e: Event) {
   refresh.value++;
 }
 
-async function sendFilterTagToStore(e: Event, label: string) {
+function sendFilterTagToStore(e: Event, node: { label: string; selectable: boolean }) {
   e.stopPropagation();
 
-  await tagsStore.filterTag(props.type, label);
+  if (!node.selectable) return;
+
+  tagsStore.filterTag(props.type, node.label);
 }
 </script>
 

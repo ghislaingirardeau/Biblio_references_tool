@@ -2,7 +2,7 @@
   <q-page padding>
     <div class="row q-col-gutter-md q-pa-md">
       <div class="col-12 col-md-8">
-        <q-card outlined class="full-height p-2">
+        <q-card outlined class="full-height min-h-96 p-2">
           <TreeProjectView />
         </q-card>
       </div>

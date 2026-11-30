@@ -22,9 +22,9 @@
             >
               {{ i === 0 ? 'by' : ',' }} {{ author.lastname + ' ' + author.firstname }}
             </span>
-            <div class="italic my-2">
+            <!-- <div class="italic my-2">
               Number of quotes: {{ reference.quotes?.length ? reference.quotes?.length : '0' }}
-            </div>
+            </div> -->
             <div class="my-2">
               <q-chip
                 v-for="tag in reference.tags"

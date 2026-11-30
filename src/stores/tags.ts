@@ -4,7 +4,6 @@ import type { Tags, TagType } from 'src/types/tags';
 import { useProjectsStore } from './projects';
 import type { BibliographicEntry, Quote } from 'src/types/references';
 import { useQuotesStore } from './quotes';
-import { getQuotesByTag, getReferencesByTags } from 'src/utils/useFirestore';
 import { useReferencesStore } from './references';
 
 const ProjectsStore = useProjectsStore();
@@ -45,6 +44,7 @@ export const useTagsStore = defineStore('TagsStore', () => {
       {
         label: 'Tags for References',
         selectable: false,
+
         children: tagsReference.value.map((r) => {
           return {
             label: r,
@@ -88,6 +88,7 @@ export const useTagsStore = defineStore('TagsStore', () => {
     }
     if (type === 'quotes') {
       resultTagFilter.value.list = quotes.value.filter((quote) => quote.tag?.includes(tag));
+      console.log(resultTagFilter.value);
     }
   }
 
