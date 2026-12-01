@@ -8,8 +8,6 @@ const userCache = new Map(); // { uid: { count, start, lastSync } }
 export async function rateLimitByUser(req, res, next) {
   const uid = req.user.uid;
 
-  console.log('uid', uid);
-
   const now = Date.now();
 
   // Fetch ApiUsage info from firestore

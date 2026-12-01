@@ -2,7 +2,7 @@ import vision from '@google-cloud/vision';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { createWorker } from 'tesseract.js';
-import cloudinary from '../cloudinary.js';
+import { saveToCloudinary } from './cloudinary.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,24 +13,6 @@ const client = new vision.ImageAnnotatorClient({
     ? path.join(__dirname, '../keys/ocr-image-466705-da5e8a78c3e4.json')
     : '/etc/secrets/ocr-image-466705-da5e8a78c3e4.json',
 });
-
-// Save photo to cloudinary
-
-async function saveToCloudinary(imageBase64, uid) {
-  try {
-    const result = await cloudinary.uploader.upload(imageBase64, {
-      folder: `biblio_tool/${uid}/captures`,
-      resource_type: 'image',
-    });
-
-    const imageUrl = result.secure_url;
-    const publicId = result.public_id;
-
-    return { imageUrl, publicId };
-  } catch (error) {
-    console.log(error);
-  }
-}
 
 export async function captureToTextWithVisionAPI(req, res) {
   try {

@@ -68,11 +68,7 @@ app.use((req, res, next) => {
  supprimer son credential de ta base ou lui proposer une UI pour "gérer ses appareils" comme Google le fait */
 
 const server = app.listen(port, () => {
-  console.log('--------------------------------');
   console.log(`Backend prêt : http://localhost:${port}`);
-  console.log(`PID : ${process.pid}`);
-  console.log(new Date().toISOString());
-  console.log('--------------------------------');
 });
 
 server.on('error', (err) => {

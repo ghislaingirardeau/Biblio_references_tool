@@ -1,21 +1,6 @@
-import { getAuth } from 'firebase/auth';
 import { Notify } from 'quasar';
 import { useNavigatorLanguage } from '@vueuse/core';
-
-async function userConnection() {
-  const auth = getAuth();
-  const user = auth.currentUser;
-  const uid = user?.uid;
-  if (!user) {
-    throw new Error('Utilisateur non connecté');
-  }
-  const token = await user.getIdToken();
-
-  return {
-    token,
-    uid,
-  };
-}
+import { userConnection } from './useUserConnection';
 
 export async function useSentToOcr(screenshot: ImageData | string, APIRoute: string) {
   try {

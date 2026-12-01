@@ -1,7 +1,9 @@
 <template>
   <q-stepper v-model="step" ref="stepperRef" color="primary" header-nav animated>
     <q-step :name="1" title="Scan & Extract" icon="settings" :done="step > 1">
+      <!-- Photo from camera -->
       <PhotoToText v-if="useIsMobile()" v-model:newQuote="newQuote" @next-step="step = 2" />
+      <!-- Image upload on desktop -->
       <ImageToText v-else v-model:newQuote="newQuote" @next-step="step = 2" />
     </q-step>
     <q-step

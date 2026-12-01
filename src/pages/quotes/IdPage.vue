@@ -48,6 +48,19 @@
 
           <q-card-actions class="border-t-2 border-indigo-500">
             <q-btn
+              :loading="removingQuote && selectedQuoteId === quote.id"
+              :disable="removingQuote && selectedQuoteId === quote.id"
+              v-if="quote.imageUrl"
+              dense
+              flat
+              round
+              color="primary"
+              icon="image"
+              @click.stop="openImageLink(quote.imageUrl)"
+            >
+              <q-tooltip class="" :offset="[10, 10]"> Image </q-tooltip>
+            </q-btn>
+            <q-btn
               dense
               flat
               round
@@ -71,7 +84,7 @@
               round
               color="primary"
               icon="delete"
-              @click.stop="askConfirmation(quote.id!)"
+              @click.stop="askConfirmation(quote)"
             >
               <q-tooltip class="" :offset="[10, 10]"> Remove </q-tooltip>
             </q-btn>
@@ -98,6 +111,12 @@
     >
       <template v-slot:message> Are you sure to delete this quote ? </template>
     </ConfirmModal>
+
+    <q-dialog v-model="showImage">
+      <q-card style="max-width: 90vw; max-height: 90vh">
+        <q-img :src="imageUrl" fit="contain" style="max-height: 75vh; width: 70vw" />
+      </q-card>
+    </q-dialog>
   </q-page>
 </template>
 
@@ -132,8 +151,11 @@ const showEditModal = ref(false);
 const selectedQuote = ref<Quote | null>(null);
 const showConfirmModal = ref(false);
 const selectedQuoteId = ref<null | string>(null);
+const selectedQuotePublicId = ref<null | string>(null);
 const isQuoteExpanded = ref(true);
 const quoteContent = useTemplateRef<HTMLDivElement[]>('quote-content');
+const showImage = ref(false);
+const imageUrl = ref('');
 
 const quotes = computed(() => {
   if ('id' in route.query) {
@@ -150,18 +172,25 @@ async function copyQuote(index: number) {
   if (quote) await copy(quote);
 }
 
-function askConfirmation(id: string) {
+function askConfirmation(quote: Quote) {
+  console.log(selectedQuote.value);
   removingQuote.value = true;
   showConfirmModal.value = true;
-  selectedQuoteId.value = id;
+  selectedQuoteId.value = quote.id;
+  if (quote.publicId) {
+    selectedQuotePublicId.value = quote.publicId;
+  }
 }
 
 async function deleteQuote() {
-  selectedQuoteId.value ? await QuotesStore.removeQuote(selectedQuoteId.value) : null;
+  selectedQuoteId.value
+    ? await QuotesStore.removeQuote(selectedQuoteId.value, selectedQuotePublicId.value)
+    : null;
   if (selectedQuoteId.value === route.query.id) {
     await SearchStore.restore();
   }
   selectedQuoteId.value = null;
+  selectedQuotePublicId.value = null;
 }
 
 function modalEdit(quote: Quote, modeReadonly: boolean) {
@@ -172,6 +201,11 @@ function modalEdit(quote: Quote, modeReadonly: boolean) {
 
 function confirmEdit() {
   selectedQuote.value = null;
+}
+
+function openImageLink(url: string) {
+  showImage.value = true;
+  imageUrl.value = url;
 }
 
 onMounted(() => {
