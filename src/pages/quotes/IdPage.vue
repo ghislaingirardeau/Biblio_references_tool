@@ -30,6 +30,7 @@
 
             <div class="my-2">
               <span class="text-h7 italic mr-2">P. {{ quote.page }}</span>
+              <span class="text-h7 italic mr-2">P. {{ quote.processBy }}</span>
 
               <q-chip
                 v-for="tag in quote.tag"
@@ -173,7 +174,6 @@ async function copyQuote(index: number) {
 }
 
 function askConfirmation(quote: Quote) {
-  console.log(selectedQuote.value);
   removingQuote.value = true;
   showConfirmModal.value = true;
   selectedQuoteId.value = quote.id;
@@ -181,6 +181,10 @@ function askConfirmation(quote: Quote) {
     selectedQuotePublicId.value = quote.publicId;
   }
 }
+
+/* TODO
+If image process by terresact, give possibility to use vision API in quality is bad !
+*/
 
 async function deleteQuote() {
   selectedQuoteId.value

@@ -25,3 +25,24 @@ export async function removeFromCloudinary(req, res) {
     res.status(500).send('Removing image failed.');
   }
 }
+
+export async function getImageBase64FromCloudinary(imageUrl) {
+  const url = new URL(imageUrl);
+
+  // Sécurité : autoriser uniquement Cloudinary
+  if (url.hostname !== 'res.cloudinary.com') {
+    throw new Error('URL Cloudinary invalide');
+  }
+
+  const response = await fetch(imageUrl);
+
+  if (!response.ok) {
+    throw new Error('Impossible de récupérer l’image Cloudinary');
+  }
+
+  const contentType = response.headers.get('content-type') || 'image/jpeg';
+
+  const buffer = Buffer.from(await response.arrayBuffer());
+
+  return `data:${contentType};base64,${buffer.toString('base64')}`;
+}

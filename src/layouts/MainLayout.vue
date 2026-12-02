@@ -85,8 +85,8 @@ onMounted(() => {
 
         if (image) {
           void (async () => {
-            const { text } = await useSentToOcr(image, '/ocrCaptureTesseract');
-            await saveQuoteFromTextExtension(webReference, text);
+            const { text, processBy } = await useSentToOcr(image, '/ocrCaptureTesseract');
+            await saveQuoteFromTextExtension(webReference, text, processBy);
           })();
 
           return;
@@ -104,8 +104,13 @@ async function saveReferenceFromExtension(newReference: BibliographicEntry) {
   isLoading.value = false;
 }
 
-async function saveQuoteFromTextExtension(webReference: BibliographicEntry, text: string) {
+async function saveQuoteFromTextExtension(
+  webReference: BibliographicEntry,
+  text: string,
+  processBy?: string,
+) {
   newQuote.value.content = text;
+  newQuote.value.processBy = processBy;
   await QuotesStore.addQuote(projectId.value, webReference.type!, webReference.id!);
 }
 </script>

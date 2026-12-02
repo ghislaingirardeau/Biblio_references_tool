@@ -66,9 +66,10 @@ async function processScreenshot(event: any) {
 
   screenshot.value = image;
 
-  const response = await useSentToOcr(image, '/ocrCapture');
+  const { text, processBy } = await useSentToOcr(image, '/ocrCapture');
 
-  newQuote.value.content = response.text;
+  newQuote.value.content = text;
+  newQuote.value.processBy = processBy;
 
   await saveQuote();
 }

@@ -26,7 +26,12 @@ export async function captureToTextWithVisionAPI(req, res) {
 
     const { imageUrl, publicId } = await saveToCloudinary(imageBase64, user.uid);
 
-    res.json({ text: detections[0]?.description || '', imageUrl, publicId });
+    res.json({
+      text: detections[0]?.description || '',
+      imageUrl,
+      publicId,
+      processBy: 'visionAPI',
+    });
   } catch (err) {
     console.error(err);
     res.status(500).send('OCR processing failed.');
@@ -59,7 +64,7 @@ export async function captureToTextWithTesseract(req, res) {
 
     const result = await worker.recognize(imageBase64);
 
-    res.json({ text: result.data.text || '' });
+    res.json({ text: result.data.text || '', processBy: 'tesseract' });
   } catch (err) {
     console.error(err);
     res.status(500).send('OCR processing failed.');

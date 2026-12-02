@@ -26,6 +26,7 @@ export const useQuotesStore = defineStore('QuotesStore', () => {
     reference_id: null,
     project_id: null,
     fromType: null,
+    processBy: undefined,
   });
 
   function resetQuoteFilter() {

@@ -44,6 +44,7 @@ export interface Quote {
   fromType: null | keyof References;
   imageUrl?: string;
   publicId?: string;
+  processBy?: string | undefined;
 }
 
 export interface Authors {

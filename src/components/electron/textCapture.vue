@@ -37,6 +37,8 @@ const retrieveCapture = async () => {
   isProcessing.value = true;
 
   try {
+    QuotesStore.resetNewQuote();
+
     const image = await window.electronAPI.getSnippingResult();
 
     if (!image) {
@@ -52,9 +54,10 @@ const retrieveCapture = async () => {
 
     screenshot.value = image;
 
-    const { text } = await useSentToOcr(screenshot.value, '/ocrCaptureTesseract');
+    const { text, processBy } = await useSentToOcr(screenshot.value, '/ocrCaptureTesseract');
 
     newQuote.value.content = text;
+    newQuote.value.processBy = processBy;
 
     console.log('quote from capture', newQuote.value.content);
 

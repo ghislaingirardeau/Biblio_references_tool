@@ -71,10 +71,15 @@ function cropImage() {
 async function sendToOCR() {
   try {
     loading.value = true;
-    const { text, imageUrl, publicId } = await useSentToOcr(imageCropped.value!, '/ocrCapture');
+    const { text, imageUrl, publicId, processBy } = await useSentToOcr(
+      imageCropped.value!,
+      '/ocrCapture',
+    );
     newQuote.value!.content = text;
     newQuote.value!.imageUrl = imageUrl;
     newQuote.value!.publicId = publicId;
+    newQuote.value!.processBy = processBy;
+
     emits('next-step');
   } catch (error) {
     console.log('Image sent to OCR failed', error);
