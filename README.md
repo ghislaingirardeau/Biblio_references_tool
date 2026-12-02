@@ -2,8 +2,6 @@
 
 <!-- TODO GLOBAL
 - Faire la description du tuto
-- ajout rapide web reference, electron:
-    - Enregistrer la reference dans firestore + ajout pinia, mainlayout/subscribeToWebReferenceImport à finir
 - photo phone: a tester
 - Reprendre la biblio pour finaliser
 - Possibilité de tout extraire en fichier excel ou word (optionnal)
