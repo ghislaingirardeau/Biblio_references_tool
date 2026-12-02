@@ -1,6 +1,7 @@
 # biblio_tool (my-biblio-tool)
 
 <!-- TODO GLOBAL
+- si je supprime une référence, je dois supprimer toutes les quotes associés
 - Faire la description du tuto
 - photo phone: a tester
 - Reprendre la biblio pour finaliser
@@ -22,7 +23,11 @@ Otherwise the web app is not updated !
 
 Dev sous electron avec script pour le dev et le build dans `package.json`
 
-le build d'electron, crée un dossier associé dans `dist/electron` avec un fichier .exe pour une installation en local
+### Build de l'application
+
+Sous window aller dans `system` et activer `mode developer` avant d'utiliser `npm run build:electron`
+
+le build d'electron, crée un dossier associé dans `dist/electron/packaged` avec un fichier ...Setup.exe pour une installation en local, il y a juste besoin de distribuer ce fichier pour une installation locale (ainsi que chrome-screenshot pour l'installation de l'extension)
 
 ## Extension chrome-screenshot
 
