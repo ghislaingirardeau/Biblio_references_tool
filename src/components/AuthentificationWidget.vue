@@ -47,7 +47,11 @@ const showConfirmModal = ref(false);
 
 const authentify = async () => {
   isFetchingData.value = true;
-  await useFirebaseAuth.signInWithGoogle();
+  try {
+    await useFirebaseAuth.signInWithGoogle();
+  } catch (error: any) {
+    alert(`${error.code}\n${error.message}`);
+  }
 };
 </script>
 

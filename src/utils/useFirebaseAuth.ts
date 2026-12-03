@@ -9,8 +9,14 @@ export const useFirebaseAuth = {
     try {
       const response = await signInWithPopup(auth, provider);
       return response;
-    } catch (error) {
-      console.error("Erreur d'authentification :", error);
+    } catch (error: any) {
+      console.error('Erreur Google Auth :', {
+        code: error.code,
+        message: error.message,
+        customData: error.customData,
+      });
+
+      throw error;
     }
   },
 

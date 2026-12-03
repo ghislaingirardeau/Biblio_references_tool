@@ -48,7 +48,11 @@ const { isFetchingData } = storeToRefs(auth);
 
 const authentify = async () => {
   isFetchingData.value = true;
-  const response = await useFirebaseAuth.signInWithGoogle();
+  try {
+    await useFirebaseAuth.signInWithGoogle();
+  } catch (error: any) {
+    alert(`${error.code}\n${error.message}`);
+  }
 };
 </script>
 

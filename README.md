@@ -1,7 +1,8 @@
 # biblio_tool (my-biblio-tool)
 
 <!-- TODO GLOBAL
-- si je supprime une référence, je dois supprimer toutes les quotes associés
+- finaliser debug = installation de biblio.exe et setup.exe
+- si je supprime une référence, je dois supprimer toutes les quotes associés -GPT suppression cascade
 - Faire la description du tuto
 - photo phone: a tester
 - Reprendre la biblio pour finaliser
