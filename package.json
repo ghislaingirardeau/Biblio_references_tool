@@ -1,8 +1,8 @@
 {
-  "name": "my-biblio-tool",
+  "name": "my-bibliography",
   "version": "0.0.1",
   "description": "Build quickly your bibliography and add quotes to your references",
-  "productName": "biblio_tool",
+  "productName": "My bibliography",
   "author": "ghislaingirardeau <g.girardeaupro@sfr.fr>",
   "type": "module",
   "private": true,

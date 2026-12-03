@@ -228,7 +228,7 @@ export default defineConfig((ctx) => {
         // https://www.electron.build/configuration/configuration
 
         appId: 'my-biblio-tool',
-        productName: 'Biblio Tool',
+        productName: 'My bibliography',
 
         win: {
           target: ['nsis'],
