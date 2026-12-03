@@ -6,11 +6,11 @@ export async function useSentToOcr(screenshot: ImageData | string, APIRoute: str
   try {
     const { language } = useNavigatorLanguage();
 
-    const { token, uid } = await userConnection();
+    const { token } = await userConnection();
     const response = await fetch(`${process.env.API}${APIRoute}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ imageBase64: screenshot, user: { uid }, language: language.value }),
+      body: JSON.stringify({ imageBase64: screenshot, language: language.value }),
     });
 
     const data = await response.json();

@@ -30,7 +30,6 @@
 
             <div class="my-2">
               <span class="text-h7 italic mr-2">P. {{ quote.page }}</span>
-              <span class="text-h7 italic mr-2">P. {{ quote.processBy }}</span>
 
               <q-chip
                 v-for="tag in quote.tag"

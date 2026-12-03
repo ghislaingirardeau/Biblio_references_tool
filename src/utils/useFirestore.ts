@@ -197,14 +197,11 @@ export const saveReferenceFirestore = async (reference: BibliographicEntry) => {
 };
 
 export const removeReferenceFirestore = async (referenceId: string) => {
-  const { uid, token } = await userConnection();
-
-  if (!uid) return;
+  const { token } = await userConnection();
 
   const response = await fetch(`${process.env.API}/references/${referenceId}`, {
     method: 'DELETE',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ uid }),
   });
   console.log(response.json());
   Notify.create({

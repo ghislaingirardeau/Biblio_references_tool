@@ -16,7 +16,9 @@ const client = new vision.ImageAnnotatorClient({
 
 export async function captureToTextWithVisionAPI(req, res) {
   try {
-    const { imageBase64, user } = req.body;
+    const uid = req.user.uid;
+
+    const { imageBase64 } = req.body;
 
     const [result] = await client.textDetection({
       image: { content: imageBase64.split(',')[1] }, // enlever "data:image/png;base64,"
@@ -24,7 +26,7 @@ export async function captureToTextWithVisionAPI(req, res) {
 
     const detections = result.textAnnotations;
 
-    const { imageUrl, publicId } = await saveToCloudinary(imageBase64, user.uid);
+    const { imageUrl, publicId } = await saveToCloudinary(imageBase64, uid);
 
     res.json({
       text: detections[0]?.description || '',
