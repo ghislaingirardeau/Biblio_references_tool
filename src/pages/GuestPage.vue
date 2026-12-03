@@ -51,6 +51,7 @@ const authentify = async () => {
   try {
     await useFirebaseAuth.signInWithGoogle();
   } catch (error: any) {
+    isFetchingData.value = false;
     alert(`${error.code}\n${error.message}`);
   }
 };

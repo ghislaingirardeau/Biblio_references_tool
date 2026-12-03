@@ -58,6 +58,9 @@ No need the id of the extension. On click on the extension, it will detect if th
 
 ## Cloud Vision API & CLE GOOGLE SUR g.gXXXX
 
+app: my-biblio
+c'est elle qui est connecté à firebase
+
 Text_detection (used here) => 1000 request free / months
 1.5$ next 1000 requests
 

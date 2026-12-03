@@ -1,12 +1,16 @@
-import { signInWithPopup, signOut } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithCredential, signInWithPopup, signOut } from 'firebase/auth';
 import { auth, provider } from 'src/boot/firebase';
-import { useAuth } from 'src/stores/auth';
-
-const authStore = useAuth();
 
 export const useFirebaseAuth = {
   async signInWithGoogle() {
     try {
+      if (window.electronAPI) {
+        const { idToken } = await window.electronAPI.signInWithGoogle();
+
+        const credential = GoogleAuthProvider.credential(idToken);
+
+        return await signInWithCredential(auth, credential);
+      }
       const response = await signInWithPopup(auth, provider);
       return response;
     } catch (error: any) {

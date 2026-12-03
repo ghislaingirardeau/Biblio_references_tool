@@ -32,6 +32,13 @@ import { contextBridge, ipcRenderer } from 'electron';
 
 contextBridge.exposeInMainWorld('electronAPI', {
   // ==========================================
+  // GOOGLE AUTHENTICATION
+
+  signInWithGoogle: (): Promise<{ idToken: string }> => {
+    return ipcRenderer.invoke('auth:google');
+  },
+
+  // ==========================================
   // TEXT CLIPBOARD
   readClipboard: (): Promise<string> => {
     return ipcRenderer.invoke('read-clipboard');

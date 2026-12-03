@@ -13,6 +13,9 @@ export interface ElectronAPI {
   readClipboard: () => Promise<string>;
   getSnippingResult: () => Promise<string | null>;
   onImportWebReference: (payload: BibliographicEntry) => null;
+  signInWithGoogle: () => Promise<{
+    idToken: string;
+  }>;
 }
 
 declare global {
