@@ -18,7 +18,7 @@ export async function saveToCloudinary(imageBase64, uid) {
 
 export async function removeFromCloudinary(req, res) {
   try {
-    await cloudinary.uploader.destroy(req.body.publicId);
+    await cloudinary.uploader.destroy(req.params.id);
     res.json({ message: 'remove from cloudinary !' });
   } catch (error) {
     console.error(error);

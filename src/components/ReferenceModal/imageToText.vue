@@ -73,7 +73,7 @@ async function sendToOCR() {
     loading.value = true;
     const { text, imageUrl, publicId, processBy } = await useSentToOcr(
       imageCropped.value!,
-      '/ocrCapture',
+      '/ocrCapture/visionAPI',
     );
     newQuote.value!.content = text;
     newQuote.value!.imageUrl = imageUrl;

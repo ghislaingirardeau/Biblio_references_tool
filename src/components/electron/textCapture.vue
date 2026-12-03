@@ -54,7 +54,7 @@ const retrieveCapture = async () => {
 
     screenshot.value = image;
 
-    const { text, processBy } = await useSentToOcr(screenshot.value, '/ocrCaptureTesseract');
+    const { text, processBy } = await useSentToOcr(screenshot.value, '/ocrCapture/tesseract');
 
     newQuote.value.content = text;
     newQuote.value.processBy = processBy;

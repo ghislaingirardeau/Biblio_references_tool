@@ -66,7 +66,7 @@ async function processScreenshot(event: any) {
 
   screenshot.value = image;
 
-  const { text, processBy } = await useSentToOcr(image, '/ocrCapture');
+  const { text, processBy } = await useSentToOcr(image, '/ocrCapture/visionAPI');
 
   newQuote.value.content = text;
   newQuote.value.processBy = processBy;

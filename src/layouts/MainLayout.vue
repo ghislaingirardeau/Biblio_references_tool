@@ -85,7 +85,7 @@ onMounted(() => {
 
         if (image) {
           void (async () => {
-            const { text, processBy } = await useSentToOcr(image, '/ocrCaptureTesseract');
+            const { text, processBy } = await useSentToOcr(image, '/ocrCapture/tesseract');
             await saveQuoteFromTextExtension(webReference, text, processBy);
           })();
 

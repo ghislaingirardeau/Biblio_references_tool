@@ -142,7 +142,10 @@ function cropImage() {
 async function sendToOCR() {
   try {
     loading.value = true;
-    const { text, imageUrl, publicId, processBy } = await useSentToOcr(imageCropped.value!, '/ocrCapture');
+    const { text, imageUrl, publicId, processBy } = await useSentToOcr(
+      imageCropped.value!,
+      '/ocrCapture/visionAPI',
+    );
     newQuote.value!.content = text;
     newQuote.value!.imageUrl = imageUrl;
     newQuote.value!.publicId = publicId;
