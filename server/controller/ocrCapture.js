@@ -2,7 +2,7 @@ import vision from '@google-cloud/vision';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { createWorker } from 'tesseract.js';
-import { saveToCloudinary } from './cloudinary.js';
+import { saveToCloudinary } from './Images.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

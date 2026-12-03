@@ -1,7 +1,7 @@
 import express from 'express';
-import { captureToTextWithVisionAPI, captureToTextWithTesseract } from './controller/ocr.js';
+import { captureToTextWithVisionAPI, captureToTextWithTesseract } from './controller/ocrCapture.js';
 import { rateLimitByUser } from './middleware/rateLimitFirestore.js';
-import { removeFromCloudinary, getImageBase64FromCloudinary } from './controller/cloudinary.js';
+import { removeFromCloudinary, getImageBase64FromCloudinary } from './controller/Images.js';
 import { deleteReference } from './controller/References.js';
 const router = express.Router();
 
