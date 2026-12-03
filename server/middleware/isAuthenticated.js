@@ -1,5 +1,5 @@
 // middleware/isAuthenticated.js
-import admin from '../firebaseAdmin.js';
+import { admin } from '../firebaseAdmin.js';
 
 export async function isAuthenticated(req, res, next) {
   const authHeader = req.headers.authorization;

@@ -17,6 +17,7 @@ import { useAuth } from 'src/stores/auth';
 import { useProjectsStore } from 'src/stores/projects';
 import type { Project, Projects } from 'src/types/projects';
 import type { BibliographicEntry, Quote } from 'src/types/references';
+import { userConnection } from './useUserConnection';
 
 /* FIRESTORE:
 
@@ -27,17 +28,6 @@ import type { BibliographicEntry, Quote } from 'src/types/references';
 
 // Initialiser Firestore
 const db = getFirestore();
-
-const getUid = () => {
-  const authStore = useAuth();
-  const uid = authStore.user?.uid;
-
-  if (!uid) {
-    throw new Error('Utilisateur non authentifié');
-  }
-
-  return uid;
-};
 
 export async function saveDataFirestore() {
   const authStore = useAuth();
@@ -87,9 +77,9 @@ export async function setUserFirestore() {
 /* PROJECTS */
 
 export async function saveProjectFirestore(project: Project) {
-  const uid = getUid();
+  const { uid } = await userConnection();
 
-  console.log('project saved');
+  if (!uid) return;
 
   const referencesCollection = doc(db, 'users', uid, 'projects', project.id);
 
@@ -104,7 +94,9 @@ export async function saveProjectFirestore(project: Project) {
 }
 
 export async function loadProjectsFirestore() {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   const referencesCollection = collection(db, 'users', uid, 'projects');
 
@@ -127,7 +119,9 @@ export async function loadProjectsFirestore() {
 }
 
 export const removeProjectFirestore = async (projectId: string) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
   await deleteDoc(doc(db, 'users', uid, 'projects', projectId));
   Notify.create({
     message: 'Project removed',
@@ -140,7 +134,9 @@ export const removeProjectFirestore = async (projectId: string) => {
 /* REFERENCES */
 
 export const getReferencesByProject = async (projectId: string) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   const referencesCollection = collection(db, 'users', uid, 'references');
 
@@ -167,7 +163,9 @@ export const getReferencesByProject = async (projectId: string) => {
 };
 
 export const getReferencesByTags = async (tag: string) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   const referencesCollection = collection(db, 'users', uid, 'references');
 
@@ -182,7 +180,9 @@ export const getReferencesByTags = async (tag: string) => {
 };
 
 export const saveReferenceFirestore = async (reference: BibliographicEntry) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   const referencesCollection = doc(db, 'users', uid, 'references', reference.id!);
 
@@ -197,8 +197,16 @@ export const saveReferenceFirestore = async (reference: BibliographicEntry) => {
 };
 
 export const removeReferenceFirestore = async (referenceId: string) => {
-  const uid = getUid();
-  await deleteDoc(doc(db, 'users', uid, 'references', referenceId));
+  const { uid, token } = await userConnection();
+
+  if (!uid) return;
+
+  const response = await fetch(`${process.env.API}/references/${referenceId}`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ uid }),
+  });
+  console.log(response.json());
   Notify.create({
     message: 'Reference removed',
     color: 'negative',
@@ -210,7 +218,9 @@ export const removeReferenceFirestore = async (referenceId: string) => {
 /* QUOTES */
 
 export const getQuotesByProject = async (projectId: string) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   const quotesCollection = collection(db, 'users', uid, 'quotes');
 
@@ -224,7 +234,9 @@ export const getQuotesByProject = async (projectId: string) => {
 };
 
 export const getQuotesByReference = async (referenceId: string) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   const quotesCollection = collection(db, 'users', uid, 'quotes');
 
@@ -238,7 +250,9 @@ export const getQuotesByReference = async (referenceId: string) => {
 };
 
 export const getQuotesByTag = async (tag: string) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   const quotesCollection = collection(db, 'users', uid, 'quotes');
 
@@ -255,7 +269,9 @@ export const getQuotesByTag = async (tag: string) => {
 };
 
 export const saveQuoteFirestore = async (quote: Quote) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   const quotesDoc = doc(db, 'users', uid, 'quotes', quote.id!);
 
@@ -270,7 +286,9 @@ export const saveQuoteFirestore = async (quote: Quote) => {
 };
 
 export const removeQuoteFirestore = async (quoteId: string) => {
-  const uid = getUid();
+  const { uid } = await userConnection();
+
+  if (!uid) return;
 
   await deleteDoc(doc(db, 'users', uid, 'quotes', quoteId));
 

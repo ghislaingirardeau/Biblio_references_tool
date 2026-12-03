@@ -1,6 +1,5 @@
-import admin from '../firebaseAdmin.js';
+import { admin, db } from '../firebaseAdmin.js';
 
-const db = admin.firestore();
 const MAX_CALLS = 50;
 const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const userCache = new Map(); // { uid: { count, start, lastSync } }

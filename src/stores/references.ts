@@ -41,7 +41,9 @@ export const useReferencesStore = defineStore('ReferencesStore', () => {
     loadingReferences.value = true;
 
     try {
-      const { biblioData } = await getReferencesByProject(projectId.value);
+      const { biblioData } = (await getReferencesByProject(projectId.value)) ?? {
+        biblioData: {},
+      };
       references.value = biblioData;
       console.log('ref is loaded ', references.value);
     } finally {
@@ -120,6 +122,7 @@ export const useReferencesStore = defineStore('ReferencesStore', () => {
         (ref) => ref.id !== referenceId,
       );
       references.value[type as keyof References] = filterReferences as BibliographicEntry[];
+      QuotesStore.updateQuotes(referenceId);
       resetFilter();
     } catch (error) {
       console.log(error);

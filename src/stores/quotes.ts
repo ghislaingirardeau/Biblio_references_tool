@@ -29,10 +29,6 @@ export const useQuotesStore = defineStore('QuotesStore', () => {
     processBy: undefined,
   });
 
-  function resetQuoteFilter() {
-    filteredQuotes.value = null;
-  }
-
   async function loadQuotes(projectId: string) {
     loadingQuotes.value = true;
 
@@ -47,6 +43,10 @@ export const useQuotesStore = defineStore('QuotesStore', () => {
     loadingQuotes.value = true;
     quotesByReference.value = quotes.value.filter((quote) => quote.reference_id === referenceId);
     loadingQuotes.value = false;
+  }
+
+  function updateQuotes(referenceId: string) {
+    quotes.value = quotes.value.filter((quote) => quote.reference_id !== referenceId);
   }
 
   async function addQuote(projectId: string, type: keyof References, id: string) {
@@ -104,6 +104,10 @@ export const useQuotesStore = defineStore('QuotesStore', () => {
     };
   }
 
+  function resetQuoteFilter() {
+    filteredQuotes.value = null;
+  }
+
   function filterQuotes(query: string) {
     filteredQuotes.value = null;
     if (!query.trim()) {
@@ -137,6 +141,7 @@ export const useQuotesStore = defineStore('QuotesStore', () => {
     loadQuotes,
     loadQuotesByReferences,
     filteredQuotes,
+    updateQuotes,
     findQuote,
     addQuote,
     update,
