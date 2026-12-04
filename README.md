@@ -1,10 +1,17 @@
 # biblio_tool (my-biblio-tool)
 
 <!-- TODO GLOBAL
-- finaliser debug = installation de biblio.exe et setup.exe
-- si je supprime une référence, je dois supprimer toutes les quotes associés -GPT suppression cascade
+- PWA mobile:
+  - Bouton filter qui doit prendre toute la largeur
+  - limiter text overflow pour le tree project
+  - breadcrumb always display on slide down
+  - augmenter la taille police du treeproject
+- Définir un forfait gratuit / payant :
+  - Afficher l'état des usages vision API / firestore / cloudinary
+  - Définir des statuts de plan: Free / Prenium / Max
+- Cloudinray: remove image si quote est correcte
+- Retirer l'option d'ajout d'un projet pour le MVP
 - Faire la description du tuto
-- photo phone: a tester
 - Reprendre la biblio pour finaliser
 - Possibilité de tout extraire en fichier excel ou word (optionnal)
  -->

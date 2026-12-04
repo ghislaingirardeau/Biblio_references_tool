@@ -15,6 +15,7 @@ const client = new vision.ImageAnnotatorClient({
 });
 
 export async function captureToTextWithVisionAPI(req, res) {
+  console.log('start processing OCR VisionAPi...');
   try {
     const uid = req.user.uid;
 

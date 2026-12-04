@@ -14,12 +14,14 @@ export const useAuth = defineStore(
     const loggedIn = ref(false);
     const loggedOut = ref(true);
     const isFetchingData = ref(true);
+    const userState = ref(null);
     const router = useRouter();
 
     async function setAllData() {
       try {
-        const response = await setUserFirestore();
-        if (response) {
+        const { apiData } = await setUserFirestore();
+        if (apiData) {
+          userState.value = apiData;
           await router.push({ name: 'references' });
         }
         isFetchingData.value = false;
@@ -58,6 +60,7 @@ export const useAuth = defineStore(
       loggedIn,
       loggedOut,
       isFetchingData,
+      userState,
     };
   },
   {

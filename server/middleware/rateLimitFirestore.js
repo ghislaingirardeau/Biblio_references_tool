@@ -1,34 +1,50 @@
-import { admin, db } from '../firebaseAdmin.js';
+import { db } from '../firebaseAdmin.js';
+import { PLAN_LIMITS, SUBSCRIPTION } from '../planLimits.js';
 
-const MAX_CALLS = 50;
-const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
-const userCache = new Map(); // { uid: { count, start, lastSync } }
-
-export async function rateLimitByUser(req, res, next) {
+export async function rateReferencesLimitByUser(req, res, next) {
   const uid = req.user.uid;
-
-  const now = Date.now();
 
   // Fetch ApiUsage info from firestore
   const ref = db.collection('users').doc(uid);
   const doc = await ref.get();
 
-  let data = { count: 1, start: now, limit: 50 };
+  const subscription = doc.data().subscription;
 
-  // if no info, first time using it, so set apiUsage
-  if (!doc.exists) {
-    await ref.set({ apiUsage: data });
-    return next();
+  if (!subscription) {
+    return res.status(429).json({ message: 'User do not have subscription' });
   }
 
-  if (doc.exists && doc.data().apiUsage) {
-    data = doc.data().apiUsage;
+  const referencesLimit = PLAN_LIMITS[subscription.plan].references;
+
+  const totalReferences = req.body.totalReferences;
+
+  // REFERENCES LIMIT
+  if (totalReferences > referencesLimit)
+    return res.status(429).json({ message: 'Limit of references allowed reach' });
+
+  next();
+}
+
+export async function rateQuotesLimitByUser(req, res, next) {
+  const uid = req.user.uid;
+
+  // Fetch ApiUsage info from firestore
+  const ref = db.collection('users').doc(uid);
+  const doc = await ref.get();
+
+  const subscription = doc.data().subscription;
+
+  if (!subscription) {
+    return res.status(429).json({ message: 'User do not have subscription' });
   }
 
-  data.count += 1;
+  const quotesLimit = PLAN_LIMITS[subscription.plan].quotes;
 
-  if (data.count > data.limit) return res.status(429).json({ message: 'Limit reach' });
-  await ref.update({ apiUsage: data });
+  const totalQuotes = req.body.totalQuotes;
+
+  // QUOTES LIMIT
+  if (totalQuotes > quotesLimit)
+    return res.status(429).json({ message: 'Limit of quotes allowed reach' });
 
   next();
 }

@@ -50,6 +50,7 @@ const { project } = storeToRefs(ProjectsStore);
 
 function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value;
+  console.log(auth);
 }
 
 const mainTitle = computed(() => {

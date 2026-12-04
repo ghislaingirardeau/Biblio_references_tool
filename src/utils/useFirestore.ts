@@ -49,7 +49,7 @@ export async function saveDataFirestore() {
   }
 }
 
-// Set firestore pour un nouvel utilisateur
+// Set new use in firestore pour un nouvel utilisateur
 // Si user already exist, load data from firestore on connection
 // /!\ save store before logout !!!!!
 export async function setUserFirestore() {
@@ -61,12 +61,20 @@ export async function setUserFirestore() {
     await saveProjectFirestore(ProjectsStore.projectTemplate);
     ProjectsStore.loadProjects([ProjectsStore.projectTemplate], true);
 
+    const { token } = await userConnection();
+
+    const response = await fetch(`${process.env.API}/user/set`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    });
+
     Notify.create({
       message: 'User data set',
       color: 'secondary',
       icon: mdiContentSaveCheck,
       timeout: 3000,
     });
+    return response.json();
   }
 
   // no need to loadReference, because already load when project change value with WATCHER
