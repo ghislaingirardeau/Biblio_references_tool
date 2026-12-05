@@ -31,6 +31,7 @@ import type { BibliographicEntry, Quote, webQuote } from 'src/types/references';
 import { useReferencesStore } from 'src/stores/references';
 import { useQuotesStore } from 'src/stores/quotes';
 import { useSentToOcr } from 'src/utils/useSentToOcr';
+import { useUser } from 'src/utils/useUser';
 
 const ProjectsStore = useProjectsStore();
 const { refreshKey, projectId } = storeToRefs(ProjectsStore);
@@ -60,11 +61,17 @@ onMounted(() => {
       if ('reference' in payload) {
         console.log('Référence reçue depuis Chrome :', payload);
 
+        const isreferencesLimitReach = useUser.isreferencesLimitReach();
+        if (isreferencesLimitReach) return;
+
         void saveReferenceFromExtension(payload.reference);
       }
 
       if ('quote' in payload) {
         console.log('Référence reçue depuis Chrome :', payload);
+
+        const isQuotesLimitReach = useUser.isQuotesLimitReach();
+        if (isQuotesLimitReach) return;
 
         const { text, image, hostname, href } = payload.quote;
 

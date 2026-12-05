@@ -8,6 +8,7 @@ import { useProjectsStore } from 'src/stores/projects';
 import { useQuotesStore } from 'src/stores/quotes';
 import type { References } from 'src/types/references';
 import { useDesktop } from 'src/utils/useElectron';
+import { useUser } from 'src/utils/useUser';
 import { useRoute } from 'vue-router';
 
 const QuotesStore = useQuotesStore();
@@ -19,6 +20,10 @@ const { projectId } = storeToRefs(ProjectsStore);
 const route = useRoute();
 
 const createNewQuote = async () => {
+  const isQuotesLimitReach = useUser.isQuotesLimitReach();
+
+  if (isQuotesLimitReach) return;
+
   loadingQuotes.value = true;
 
   QuotesStore.resetNewQuote();

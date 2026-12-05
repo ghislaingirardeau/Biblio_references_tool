@@ -8,6 +8,7 @@ import { useRoute } from 'vue-router';
 import { useSentToOcr } from 'src/utils/useSentToOcr';
 import { useProjectsStore } from 'src/stores/projects';
 import { storeToRefs } from 'pinia';
+import { useUser } from 'src/utils/useUser';
 
 const QuotesStore = useQuotesStore();
 const { loadingQuotes, newQuote } = storeToRefs(QuotesStore);
@@ -30,6 +31,10 @@ onBeforeUnmount(() => {
 });
 
 function handleSelectedText(event: any) {
+  const isQuotesLimitReach = useUser.isQuotesLimitReach();
+
+  if (isQuotesLimitReach) return;
+
   loadingQuotes.value = true;
 
   QuotesStore.resetNewQuote();
@@ -44,6 +49,10 @@ function handleSelectedText(event: any) {
 }
 
 function handleScreenshot(event: any) {
+  const isQuotesLimitReach = useUser.isQuotesLimitReach();
+
+  if (isQuotesLimitReach) return;
+
   void processScreenshot(event);
 }
 

@@ -19,6 +19,7 @@ import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useSentToOcr } from 'src/utils/useSentToOcr';
 import { Notify } from 'quasar';
+import { useUser } from 'src/utils/useUser';
 
 const QuotesStore = useQuotesStore();
 const { newQuote, loadingQuotes } = storeToRefs(QuotesStore);
@@ -34,6 +35,10 @@ const screenshot = ref<null | string>(null);
 const isProcessing = ref(false);
 
 const retrieveCapture = async () => {
+  const isQuotesLimitReach = useUser.isQuotesLimitReach();
+
+  if (isQuotesLimitReach) return;
+
   isProcessing.value = true;
 
   try {

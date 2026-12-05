@@ -6,7 +6,6 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { Notify } from 'quasar';
 import { useModalReferenceStore } from 'src/stores/modalReferences';
 import { useUser } from 'src/utils/useUser';
 
