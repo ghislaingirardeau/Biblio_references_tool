@@ -26,7 +26,7 @@ export const useAuth = defineStore(
         }
         isFetchingData.value = false;
       } catch (error) {
-        console.log(error);
+        console.log('set all data: ', error);
       }
     }
 
@@ -40,6 +40,8 @@ export const useAuth = defineStore(
         user.value = { uid, displayName, email };
         loggedIn.value = true;
         loggedOut.value = false;
+
+        /* TODO get userState information on login in the store as well from backend */
 
         console.log('user is log');
 

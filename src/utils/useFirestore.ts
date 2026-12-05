@@ -1,23 +1,20 @@
-import { mdiContentSaveCheck, mdiContentSaveOff } from '@quasar/extras/mdi-v7';
+import { mdiContentSaveCheck } from '@quasar/extras/mdi-v7';
 import {
   getFirestore,
   doc,
-  updateDoc,
-  getDoc,
   setDoc,
   collection,
   getDocs,
-  addDoc,
   query,
   where,
   deleteDoc,
 } from 'firebase/firestore';
 import { Notify } from 'quasar';
-import { useAuth } from 'src/stores/auth';
 import { useProjectsStore } from 'src/stores/projects';
-import type { Project, Projects } from 'src/types/projects';
+import type { Project } from 'src/types/projects';
 import type { BibliographicEntry, Quote } from 'src/types/references';
 import { userConnection } from './useUserConnection';
+import { useAPI } from './useAPI';
 
 /* FIRESTORE:
 
@@ -29,7 +26,7 @@ import { userConnection } from './useUserConnection';
 // Initialiser Firestore
 const db = getFirestore();
 
-export async function saveDataFirestore() {
+/* export async function saveDataFirestore() {
   const authStore = useAuth();
 
   if (authStore.user && authStore.user?.uid) {
@@ -47,26 +44,21 @@ export async function saveDataFirestore() {
       timeout: 3000,
     });
   }
-}
+} */
 
-// Set new use in firestore pour un nouvel utilisateur
-// Si user already exist, load data from firestore on connection
-// /!\ save store before logout !!!!!
 export async function setUserFirestore() {
+  // try to get projects
   const hasProjects = await loadProjectsFirestore();
 
+  // If no projects, it's new user
   if (!hasProjects) {
-    // if no projects from firestore, set default one (template) & loaded
+    // Set first project template in firestore & load to pinia
     const ProjectsStore = useProjectsStore();
     await saveProjectFirestore(ProjectsStore.projectTemplate);
     ProjectsStore.loadProjects([ProjectsStore.projectTemplate], true);
 
-    const { token } = await userConnection();
-
-    const response = await fetch(`${process.env.API}/user/set`, {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    });
+    // Set new user data, with free plan by default
+    const response = await useAPI.setNewUserData();
 
     Notify.create({
       message: 'User data set',
@@ -74,12 +66,18 @@ export async function setUserFirestore() {
       icon: mdiContentSaveCheck,
       timeout: 3000,
     });
-    return response.json();
+
+    // return apiData so store in pinia
+    return response;
   }
 
-  // no need to loadReference, because already load when project change value with WATCHER
+  // if project already exist, get & set user api data
+  const response = await useAPI.getUserData();
 
-  return true;
+  //!\ no need to loadReference, because already load when project change value with WATCHER
+
+  // return apiData so store in pinia
+  return response;
 }
 
 /* PROJECTS */

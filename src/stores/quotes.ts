@@ -6,7 +6,7 @@ import {
   removeQuoteFirestore,
   saveQuoteFirestore,
 } from 'src/utils/useFirestore';
-import { useAPIremoveImage } from 'src/utils/useAPIServer';
+import { useAPI } from 'src/utils/useAPI';
 
 export const useQuotesStore = defineStore('QuotesStore', () => {
   // store all quotes, so no need to call firebase more than necessary
@@ -76,7 +76,7 @@ export const useQuotesStore = defineStore('QuotesStore', () => {
       removingQuote.value = true;
       await removeQuoteFirestore(quoteId);
       if (cloudinaryPublicId) {
-        await useAPIremoveImage(cloudinaryPublicId);
+        await useAPI.removeImage(cloudinaryPublicId);
       }
       const filterQuotes = quotes.value.filter((quote) => quote.id !== quoteId);
       const filterQuotesOnReference = quotesByReference.value.filter(
