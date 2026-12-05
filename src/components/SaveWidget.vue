@@ -18,7 +18,6 @@ import { mdiContentSave } from '@quasar/extras/mdi-v7';
 import { storeToRefs } from 'pinia';
 import { useAuth } from 'src/stores/auth';
 import { useProjectsStore } from 'src/stores/projects';
-import { saveDataFirestore } from 'src/utils/useFirestore';
 import { ref } from 'vue';
 
 const auth = useAuth();
@@ -26,10 +25,9 @@ const { user, isFetchingData } = storeToRefs(auth);
 
 const isSaving = ref(false);
 
-async function saveData() {
+function saveData() {
   try {
     isSaving.value = true;
-    await saveDataFirestore();
   } catch (error) {
     console.log(error);
   }

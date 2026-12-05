@@ -6,6 +6,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { setUserFirestore } from 'src/utils/useFirestore';
 import { useRouter } from 'vue-router';
 import { useProjectsStore } from './projects';
+import type { UserState } from 'src/types/user';
 
 export const useAuth = defineStore(
   'auth',
@@ -14,7 +15,7 @@ export const useAuth = defineStore(
     const loggedIn = ref(false);
     const loggedOut = ref(true);
     const isFetchingData = ref(true);
-    const userState = ref(null);
+    const userState = ref<null | UserState>(null);
     const router = useRouter();
 
     async function setAllData() {
@@ -40,8 +41,6 @@ export const useAuth = defineStore(
         user.value = { uid, displayName, email };
         loggedIn.value = true;
         loggedOut.value = false;
-
-        /* TODO get userState information on login in the store as well from backend */
 
         console.log('user is log');
 
