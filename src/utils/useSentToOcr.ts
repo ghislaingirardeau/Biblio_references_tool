@@ -1,17 +1,12 @@
 import { Notify } from 'quasar';
 import { useNavigatorLanguage } from '@vueuse/core';
-import { userConnection } from './useUserConnection';
-import { useAuth } from 'src/stores/auth';
-import { storeToRefs } from 'pinia';
-
-const auth = useAuth();
-const { userState } = storeToRefs(auth);
+import { useUser } from './useUser';
 
 export async function useSentToOcr(screenshot: ImageData | string, APIRoute: string) {
   try {
     const { language } = useNavigatorLanguage();
 
-    const { token } = await userConnection();
+    const { token } = await useUser.connection();
     const response = await fetch(`${process.env.API}${APIRoute}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -20,10 +15,7 @@ export async function useSentToOcr(screenshot: ImageData | string, APIRoute: str
 
     const data = await response.json();
 
-    const apiUsage = userState.value?.apiUsage;
-    if (apiUsage) {
-      apiUsage.ocrCount += 1;
-    }
+    useUser.updateOcrCount();
 
     return data;
   } catch (err) {

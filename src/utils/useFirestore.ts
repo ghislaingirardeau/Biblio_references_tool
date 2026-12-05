@@ -13,7 +13,7 @@ import { Notify } from 'quasar';
 import { useProjectsStore } from 'src/stores/projects';
 import type { Project } from 'src/types/projects';
 import type { BibliographicEntry, Quote } from 'src/types/references';
-import { userConnection } from './useUserConnection';
+import { useUser } from './useUser';
 import { useAPI } from './useAPI';
 
 /* FIRESTORE:
@@ -83,7 +83,7 @@ export async function setUserFirestore() {
 /* PROJECTS */
 
 export async function saveProjectFirestore(project: Project) {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -100,7 +100,7 @@ export async function saveProjectFirestore(project: Project) {
 }
 
 export async function loadProjectsFirestore() {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -125,7 +125,7 @@ export async function loadProjectsFirestore() {
 }
 
 export const removeProjectFirestore = async (projectId: string) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
   await deleteDoc(doc(db, 'users', uid, 'projects', projectId));
@@ -140,7 +140,7 @@ export const removeProjectFirestore = async (projectId: string) => {
 /* REFERENCES */
 
 export const getReferencesByProject = async (projectId: string) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -169,7 +169,7 @@ export const getReferencesByProject = async (projectId: string) => {
 };
 
 export const getReferencesByTags = async (tag: string) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -186,7 +186,7 @@ export const getReferencesByTags = async (tag: string) => {
 };
 
 export const saveReferenceFirestore = async (reference: BibliographicEntry) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -203,7 +203,7 @@ export const saveReferenceFirestore = async (reference: BibliographicEntry) => {
 };
 
 export const removeReferenceFirestore = async (referenceId: string) => {
-  const { token } = await userConnection();
+  const { token } = await useUser.connection();
 
   const response = await fetch(`${process.env.API}/references/${referenceId}`, {
     method: 'DELETE',
@@ -221,7 +221,7 @@ export const removeReferenceFirestore = async (referenceId: string) => {
 /* QUOTES */
 
 export const getQuotesByProject = async (projectId: string) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -237,7 +237,7 @@ export const getQuotesByProject = async (projectId: string) => {
 };
 
 export const getQuotesByReference = async (referenceId: string) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -253,7 +253,7 @@ export const getQuotesByReference = async (referenceId: string) => {
 };
 
 export const getQuotesByTag = async (tag: string) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -272,7 +272,7 @@ export const getQuotesByTag = async (tag: string) => {
 };
 
 export const saveQuoteFirestore = async (quote: Quote) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 
@@ -289,7 +289,7 @@ export const saveQuoteFirestore = async (quote: Quote) => {
 };
 
 export const removeQuoteFirestore = async (quoteId: string) => {
-  const { uid } = await userConnection();
+  const { uid } = await useUser.connection();
 
   if (!uid) return;
 

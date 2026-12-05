@@ -1,9 +1,9 @@
-import { userConnection } from './useUserConnection';
+import { useUser } from './useUser';
 
 export const useAPI = {
   async setNewUserData() {
     try {
-      const { token } = await userConnection();
+      const { token } = await useUser.connection();
       const response = await fetch(`${process.env.API}/user/set`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -16,7 +16,7 @@ export const useAPI = {
   },
   async getUserData() {
     try {
-      const { token } = await userConnection();
+      const { token } = await useUser.connection();
       const response = await fetch(`${process.env.API}/user/read`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -29,7 +29,7 @@ export const useAPI = {
   },
   async removeImage(publicId: string) {
     try {
-      const { token } = await userConnection();
+      const { token } = await useUser.connection();
       await fetch(`${process.env.API}/iamges/${publicId}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -44,7 +44,7 @@ export const useAPI = {
 
 export async function useAPIremoveImage(publicId: string) {
   try {
-    const { token } = await userConnection();
+    const { token } = await useUser.connection();
     await fetch(`${process.env.API}/iamges/${publicId}`, {
       method: 'DELETE',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -58,7 +58,7 @@ export async function useAPIremoveImage(publicId: string) {
 
 export async function setNewUserData() {
   try {
-    const { token } = await userConnection();
+    const { token } = await useUser.connection();
     const response = await fetch(`${process.env.API}/user/set`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -72,7 +72,7 @@ export async function setNewUserData() {
 
 export async function getUserData() {
   try {
-    const { token } = await userConnection();
+    const { token } = await useUser.connection();
     const response = await fetch(`${process.env.API}/user/read`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
