@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import type { Quote, References, ReferencesType } from 'src/types/references';
 import {
   getQuotesByProject,

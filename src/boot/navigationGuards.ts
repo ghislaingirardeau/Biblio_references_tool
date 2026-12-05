@@ -1,7 +1,5 @@
 import { boot } from 'quasar/wrappers';
 import { useAuth } from 'src/stores/auth';
-import { useQuotesStore } from 'src/stores/quotes';
-import { useReferencesStore } from 'src/stores/references';
 
 // "async" is optional;
 // more info on params: https://v2.quasar.dev/quasar-cli/boot-files
