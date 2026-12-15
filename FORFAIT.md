@@ -22,6 +22,11 @@ Je partirais sur trois niveaux :
 Soit en frais, 28.50$
 et en credit, 4.99\*100 = 499€
 
+Forfait Free +
+ajout de l'extension chrome pour l'ajout de référence +
+accès tag +
+lecture seule bibliographie
+
 ## Premium
 
 9,99 €/mois
@@ -31,6 +36,10 @@ et en credit, 4.99\*100 = 499€
 
 Soit en frais, 150$
 et en credit, 9.99\*100 = 999€
+
+Forfait Pro +
+Possilité de créer plusieurs projets +
+edit bibliograhie et selection des références
 
 ## Cout de vision API
 
