@@ -9,7 +9,15 @@
       class="reference-table"
     >
       <template #top-left>
-        <q-icon name="search" />
+        <q-select
+          outlined
+          dense
+          v-model="type"
+          :options="referencesTypes"
+          label="Type of reference"
+          style="width: 250px"
+        />
+        <AddButton />
       </template>
       <template #top-right>
         <q-input outlined dense debounce="300" v-model="filter" placeholder="Search">
@@ -97,9 +105,13 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import EditModal from 'src/components/EditModal.vue';
 import ConfirmModal from 'src/components/ConfirmModal.vue';
+import { useModalReferenceStore } from 'src/stores/modalReferences';
+import AddButton from 'src/components/ReferenceModal/AddButton.vue';
 
 const ReferencesStore = useReferencesStore();
-const { referencesAsArray } = storeToRefs(ReferencesStore);
+const { referencesAsArray, referencesTypes } = storeToRefs(ReferencesStore);
+const ModalReference = useModalReferenceStore();
+const { type } = storeToRefs(ModalReference);
 const filter = ref('');
 
 const showConfirmModal = ref(false);

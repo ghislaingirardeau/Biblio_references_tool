@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
-import type { Quote, References, ReferencesType } from 'src/types/references';
+import type { Quote, References } from 'src/types/references';
 import {
   getQuotesByProject,
   removeQuoteFirestore,

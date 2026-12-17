@@ -1,4 +1,4 @@
-import type { References, ReferencesType } from 'src/types/references';
+import type { References } from 'src/types/references';
 import type { RouteRecordRaw } from 'vue-router';
 
 const routes: RouteRecordRaw[] = [

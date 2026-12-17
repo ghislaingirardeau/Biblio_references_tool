@@ -16,16 +16,15 @@ export interface References {
   legislation?: ReferenceDetails;
 }
 
-export type ReferencesType = readonly [
-  'books',
-  'articles',
-  'web',
-  'bookChapter',
-  'conferencePaper',
-  'dissertation',
-  'report',
-  'legislation',
-];
+export type ReferencesType =
+  | 'books'
+  | 'articles'
+  | 'web'
+  | 'bookChapter'
+  | 'conferencePaper'
+  | 'dissertation'
+  | 'report'
+  | 'legislation';
 
 export interface webQuote {
   text?: string;

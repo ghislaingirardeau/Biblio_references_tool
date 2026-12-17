@@ -27,9 +27,11 @@ export const useTreeStore = defineStore('TreeStore', () => {
     // if you are a routing menu
     const useRouteOnClick = route?.name === 'references';
 
+    if (!referencesLabels.value) return;
+
     const formatTree = referencesString.map((refLabel, index) => {
       return {
-        label: capitalize(referencesLabels.value[index]!),
+        label: capitalize(referencesLabels.value![index]!),
         selectable: useRouteOnClick,
         handler: async (node: string) => {
           useRouteOnClick

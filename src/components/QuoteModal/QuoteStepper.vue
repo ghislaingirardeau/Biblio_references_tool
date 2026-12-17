@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import { useModalReferenceStore } from 'src/stores/modalReferences';
-import type { References, ReferencesType } from 'src/types/references';
+import type { References } from 'src/types/references';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useIsMobile } from 'src/utils/useDeviceInfo';

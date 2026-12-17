@@ -2,7 +2,7 @@
   <q-stepper v-model="step" ref="stepperRef" color="primary" header-nav animated>
     <q-step
       :name="1"
-      :title="route.params.type === 'books' ? 'Add Book' : 'Add Article'"
+      :title="type === 'books' ? 'Add Book' : 'Add Article'"
       icon="settings"
       :done="step > 1"
       class="text-black"
@@ -17,9 +17,7 @@
         filled
         v-model="identifier"
         label="Reference Identifier (ISBN or DOI)"
-        :placeholder="
-          route.params.type === 'books' ? '9782290258064' : '10.1177/097215091001200110'
-        "
+        :placeholder="type === 'books' ? '9782290258064' : '10.1177/097215091001200110'"
         class="mb-2 mt-2"
       />
       <span v-if="errorMessage" class="text-red">{{ errorMessage }}</span>
@@ -67,7 +65,7 @@
 <script setup lang="ts">
 import { useModalReferenceStore } from 'src/stores/modalReferences';
 import { useReferencesStore } from 'src/stores/references';
-import type { BibliographicEntry, References } from 'src/types/references';
+import type { BibliographicEntry, References, ReferencesType } from 'src/types/references';
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import BarcodeDetection from './BarcodeDetection.vue';
@@ -108,6 +106,7 @@ const isbnRegex = /^(97(8|9))?\d{9}(\d|X)$/i;
 
 const ReferenceStore = useReferencesStore();
 const modalReferenceStore = useModalReferenceStore();
+const { type } = storeToRefs(modalReferenceStore);
 
 onMounted(() => {
   restoreReferenceBase();
@@ -138,17 +137,18 @@ async function saveReference() {
   if (!newReference.value.id) newReference.value.id = 'reference_' + Date.now().toString();
   newReference.value.project_id = projectId.value;
   if (!newReference.value.type || !newReference.value.type.length) {
-    newReference.value.type = route.params.type as keyof References;
+    newReference.value.type = type.value;
   }
-  await ReferenceStore.add(route.params.type as keyof References, newReference.value);
+  await ReferenceStore.add(type.value!, newReference.value);
   modalReferenceStore.reset();
   restoreReferenceBase();
   isLoading.value = false;
 }
 
 function restoreReferenceBase() {
-  const type = route.params.type as keyof typeof referencesTemplate;
-  newReference.value = JSON.parse(JSON.stringify(referencesTemplate[type].template));
+  if (type.value) {
+    newReference.value = JSON.parse(JSON.stringify(referencesTemplate[type.value].template));
+  }
 }
 
 const hasRequiredField = computed(() => {
@@ -172,26 +172,26 @@ async function findReference() {
     const { source, result } = response;
 
     newReference.value.id = 'reference_' + encodeURIComponent(identifier.value);
-    if (route.params.type === 'books' || route.params.type === 'bookChapter') {
+    if (type.value === 'books' || type.value === 'bookChapter') {
       console.log(result);
       if (source === 'google') {
-        formatBookGoogle(result.items[0].volumeInfo, newReference, route.params.type);
+        formatBookGoogle(result.items[0].volumeInfo, newReference, type.value);
       }
       if (source === 'openlibrary') {
-        formatBookOpenlibrary(result, newReference, route.params.type);
+        formatBookOpenlibrary(result, newReference, type.value);
       }
     }
-    if (route.params.type === 'articles') {
-      formatArticleData(result.message, newReference, route.params.type);
+    if (type.value === 'articles') {
+      formatArticleData(result.message, newReference, type.value);
     }
-    if (route.params.type === 'report') {
-      formatReportData(result.message, newReference, route.params.type);
+    if (type.value === 'report') {
+      formatReportData(result.message, newReference, type.value);
     }
-    if (route.params.type === 'conferencePaper') {
-      formatConferenceData(result.message, newReference, route.params.type);
+    if (type.value === 'conferencePaper') {
+      formatConferenceData(result.message, newReference, type.value);
     }
     // DOI for dissertation do not found on CrossRef
-    // if (route.params.type === 'dissertation') {
+    // if (type.value === 'dissertation') {
     //   console.log(result.message);
     // }
 

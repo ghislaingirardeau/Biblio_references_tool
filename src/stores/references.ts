@@ -20,7 +20,8 @@ export const useReferencesStore = defineStore('ReferencesStore', () => {
   const loadingReferences = ref(false);
   const references = ref<Record<string, BibliographicEntry[]>>({});
   const referencesTypes = computed(() => {
-    return Object.keys(project.value!.references) as Array<keyof References>;
+    if (!project.value) return;
+    return Object.keys(project.value.references) as Array<keyof References>;
   });
 
   const referencesAsArray = computed(() => {
@@ -32,6 +33,8 @@ export const useReferencesStore = defineStore('ReferencesStore', () => {
   });
 
   const referencesLabels = computed(() => {
+    if (!referencesTypes.value) return;
+
     return referencesTypes.value.map((ref) => {
       return project.value!.references[ref]?.label;
     });

@@ -13,7 +13,7 @@
 import { storeToRefs } from 'pinia';
 import { useProjectsStore } from 'src/stores/projects';
 import { useQuotesStore } from 'src/stores/quotes';
-import type { References, ReferencesType } from 'src/types/references';
+import type { References } from 'src/types/references';
 import { useDesktop } from 'src/utils/useElectron';
 import { ref } from 'vue';
 import { useRoute } from 'vue-router';
